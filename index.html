@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>অনলাইন ডাক্তার বাংলাদেশ — ভিডিও পরামর্শ ও অ্যাপয়েন্টমেন্ট</title>
+<meta name="description" content="বাংলাদেশে অনলাইনে ডাক্তারের পরামর্শ, ভিডিও কল, অ্যাপয়েন্টমেন্ট, প্রেসক্রিপশন, স্বাস্থ্য রেকর্ড ও ওষুধ রিমাইন্ডার।">
+<meta property="og:title" content="অনলাইন ডাক্তার বাংলাদেশ">
+<meta property="og:description" content="ঘরে বসে ডাক্তারের ভিডিও পরামর্শ নিন।">
+<meta name="theme-color" content="#0b7a6e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f8f7;--card:#fff;--text:#12302c;--muted:#5b7370;--brand:#0b7a6e;--brand2:#0a5c54;--accent:#e8f5f2;--border:#d7e6e2;--danger:#c0392b;--warn:#fff4e0}
+html[data-theme=dark]{--bg:#0e1a18;--card:#162623;--text:#e6f2f0;--muted:#9db8b3;--accent:#1d3531;--border:#2a4541;--warn:#3a2f18}
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;padding:10px 16px}
+.logo{font-size:22px;font-weight:700;color:var(--brand)}nav{margin-left:auto;display:flex;gap:12px;flex-wrap:wrap}nav a{color:var(--text);text-decoration:none;font-weight:600}
+button,.btn{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-family:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:var(--brand2)}button.ghost{background:var(--accent);color:var(--brand)}button.danger{background:var(--danger)}
+main{max-width:1100px;margin:auto;padding:16px}section{margin:34px 0}h1{font-size:34px;line-height:1.25}h2{font-size:26px;color:var(--brand2)}html[data-theme=dark] h2{color:#5fd3c4}
+.hero{background:linear-gradient(135deg,var(--brand),#12a594);color:#fff;border-radius:20px;padding:34px 24px}
+.hero p{font-size:18px}.search{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font-family:inherit}
+.search input,.search select{flex:1;min-width:160px;width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
+.card .icon{font-size:34px}.muted{color:var(--muted)}.empty{text-align:center;padding:28px;color:var(--muted)}
+label{font-weight:600;display:block;margin:10px 0 4px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row{grid-template-columns:1fr}h1{font-size:27px}nav{display:none}}
+.slot{display:inline-block;margin:4px;padding:7px 12px;border:1px solid var(--brand);border-radius:20px;cursor:pointer;background:var(--card);color:var(--text)}
+.slot.sel{background:var(--brand);color:#fff}.badge{background:var(--accent);color:var(--brand);border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700}
+.alert{background:var(--warn);border:1px solid #e6b84d;border-radius:14px;padding:16px}
+.emergency{background:#fdecea;border:1px solid #e6a49d;border-radius:14px;padding:16px;color:#7b1d14}
+html[data-theme=dark] .emergency{background:#3a1d1a;color:#f5c6c0}
+details{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin:8px 0}
+summary{font-weight:700;cursor:pointer}footer{background:var(--card);border-top:1px solid var(--border);padding:24px 16px;margin-top:40px}
+iframe{width:100%;height:480px;border:0;border-radius:14px;background:#000}
+.rx{background:#fff;color:#111;border:2px solid #0b7a6e;border-radius:8px;padding:24px}
+@media print{body>*{display:none}#rxPrint{display:block!important}}
+#rxPrint{display:none}.stars{font-size:24px;cursor:pointer;color:#ccc}.stars .on{color:#f5a623}
+.list-item{border-bottom:1px solid var(--border);padding:10px 0}
+.docpreview{margin:6px 0}.docpreview img{max-width:100%;max-height:220px;border:1px solid var(--border);border-radius:10px}
+.docpreview iframe{height:260px;background:var(--card)}
+.badge.ok{background:#e2f4e8;color:#176b35}html[data-theme=dark] .badge.ok{background:#173a26;color:#8fe0aa}
+.badge.bad{background:#fdecea;color:#a1261a}html[data-theme=dark] .badge.bad{background:#3a1d1a;color:#f5a49d}
+.checklist label{font-weight:500;display:flex;gap:8px;align-items:center;margin:6px 0}
+.checklist input{width:auto}button:disabled{opacity:.45;cursor:not-allowed}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.steps span{background:var(--accent);border-radius:16px;padding:4px 12px;font-weight:600;font-size:14px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--brand2);color:#fff;padding:12px 20px;border-radius:24px;display:none;z-index:99}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🩺 অনলাইন ডাক্তার</div>
+<nav><a href="#specialties">বিশেষজ্ঞ</a><a href="#doctors">ডাক্তার</a><a href="#adminVerify">অ্যাডমিন যাচাই</a><a href="#appointment">অ্যাপয়েন্টমেন্ট</a><a href="#video">ভিডিও পরামর্শ</a><a href="#services">সব সেবা</a><a href="#fees">ফি</a><a href="#faq">জিজ্ঞাসা</a></nav>
+<button class="ghost" onclick="toggleTheme()">🌙 ডার্ক</button>
+</header>
+<main>
+<div class="hero">
+<h1>ঘরে বসে ডাক্তারের পরামর্শ নিন</h1>
+<p>ভিডিও কলে বিশেষজ্ঞ ডাক্তারের সঙ্গে কথা বলুন, অ্যাপয়েন্টমেন্ট নিন, প্রেসক্রিপশন পান — সারা বাংলাদেশ থেকে।</p>
+<div class="search">
+<input id="qSpec" placeholder="বিশেষজ্ঞ খুঁজুন (যেমন: হৃদরোগ)">
+<select id="qDist"><option value="">সব জেলা</option></select>
+<button onclick="searchDoctors()">🔍 খুঁজুন</button>
+</div>
+</div>
+
+<div class="alert" style="margin-top:16px"><strong>⚠️ গুরুত্বপূর্ণ সতর্কতা:</strong> জরুরি অবস্থায় (বুকে ব্যথা, শ্বাসকষ্ট, অজ্ঞান, প্রচুর রক্তপাত) অনলাইনে অপেক্ষা না করে <strong>সরাসরি নিকটস্থ হাসপাতালে যান</strong> বা ৯৯৯-এ কল করুন। অনলাইন পরামর্শ জরুরি চিকিৎসার বিকল্প নয়। প্রতিটি ডাক্তারের BMDC রেজিস্ট্রেশন নম্বর অ্যাডমিন যাচাই করার পরই প্রোফাইল প্রকাশ করা হবে।</div>
+
+<section id="specialties"><h2>বিশেষজ্ঞ বিভাগ</h2><div class="grid" id="specGrid"></div></section>
+
+<section><h2>কীভাবে কাজ করে</h2><div class="grid">
+<div class="card"><div class="icon">1️⃣</div><h3>ডাক্তার বেছে নিন</h3><p class="muted">বিশেষজ্ঞ ও জেলা অনুযায়ী ডাক্তার খুঁজুন।</p></div>
+<div class="card"><div class="icon">2️⃣</div><h3>অ্যাপয়েন্টমেন্ট নিন</h3><p class="muted">তারিখ ও সময় বেছে উপসর্গ লিখুন।</p></div>
+<div class="card"><div class="icon">3️⃣</div><h3>আগাম ফি দিন</h3><p class="muted">বিকাশ/নগদে ফি দিলে টাকা প্ল্যাটফর্মে জমা (escrow) থাকবে।</p></div>
+<div class="card"><div class="icon">4️⃣</div><h3>ভিডিও পরামর্শ</h3><p class="muted">নির্ধারিত সময়ে ভিডিও কলে পরামর্শ ও প্রেসক্রিপশন নিন।</p></div>
+</div></section>
+
+<section id="doctors"><h2>ডাক্তার তালিকা</h2><div class="grid" id="doctorGrid"></div></section>
+
+<section><h2>নিবন্ধন</h2>
+<p class="muted">নিচের ফর্ম এই ডিভাইসে (localStorage) সংরক্ষিত হয় — ডেমো হিসেবে। লাইভ সার্ভারে চালাতে Supabase টেবিল (tables.sql) যুক্ত করতে হবে। ডাক্তার নিবন্ধন সম্পূর্ণ ফ্রি।</p>
+<div class="grid">
+<div class="card"><h3>👨‍⚕️ ডাক্তার নিবন্ধন (ফ্রি) — কঠোর যাচাই</h3>
+<div class="steps"><span>১. আবেদন জমা</span>➜<span>২. যাচাই চলছে</span>➜<span>৩. ✅ যাচাই সম্পন্ন</span><span>অথবা ❌ বাতিল</span></div>
+<p class="muted"><strong>যাচাই সম্পন্ন না হলে ডাক্তারের প্রোফাইল প্রকাশ্য তালিকায় আসবে না এবং তিনি কোনো অ্যাপয়েন্টমেন্ট নিতে পারবেন না।</strong></p>
+<label>নাম *</label><input id="dName" placeholder="ডা. ...">
+<label>বিশেষজ্ঞ বিভাগ *</label><select id="dSpec"></select>
+<label>BMDC রেজিস্ট্রেশন নম্বর *</label><input id="dBmdc" placeholder="যেমন: A-12345 বা 12345">
+<p class="muted">ফরম্যাট যাচাই হবে, তবে আসল যাচাই অ্যাডমিন <a href="https://www.bmdc.org.bd/" target="_blank" rel="noopener">BMDC ওয়েবসাইটে (bmdc.org.bd)</a> রেজিস্টার খুঁজে মিলিয়ে করবেন।</p>
+<label>মেডিকেল কলেজ *</label><input id="dCollege" placeholder="যেমন: ঢাকা মেডিকেল কলেজ">
+<label>পাসের বছর *</label><input id="dYear" type="number" min="1950" max="2100" placeholder="যেমন: 2015">
+<label>চেম্বারের ঠিকানা *</label><textarea id="dChamber" rows="2" placeholder="চেম্বার/হাসপাতালের নাম ও ঠিকানা"></textarea>
+<label>MBBS সার্টিফিকেট আপলোড * (ছবি/PDF, সর্বোচ্চ ২ MB)</label>
+<input id="dCert" type="file" accept="image/*,.pdf" onchange="previewDoc('cert',this)">
+<div class="docpreview" id="prev-cert"></div>
+<label>NID (জাতীয় পরিচয়পত্র) আপলোড * (ছবি/PDF, সর্বোচ্চ ২ MB)</label>
+<input id="dNid" type="file" accept="image/*,.pdf" onchange="previewDoc('nid',this)">
+<div class="docpreview" id="prev-nid"></div>
+<label>সাম্প্রতিক ছবি * (ছবি, সর্বোচ্চ ২ MB)</label>
+<input id="dPhoto" type="file" accept="image/*" onchange="previewDoc('photo',this)">
+<div class="docpreview" id="prev-photo"></div>
+<label>জেলা</label><select id="dDist"></select>
+<label>পরামর্শ ফি (টাকা)</label><input id="dFee" type="number" min="0" placeholder="৫০০">
+<label>মোবাইল *</label><input id="dPhone" placeholder="01XXXXXXXXX">
+<div class="emergency"><strong>⚠️ সতর্কবার্তা:</strong> ভুয়া তথ্য বা জাল সার্টিফিকেট দিলে অ্যাকাউন্ট স্থায়ীভাবে বন্ধ করা হবে এবং আইনি ব্যবস্থা নেওয়া হতে পারে।</div>
+<p><button onclick="registerDoctor()">যাচাইয়ের জন্য আবেদন জমা দিন</button></p>
+<div id="doctorStatus"></div>
+<p class="muted">ডেমোতে নথি এই ডিভাইসেই (localStorage) থাকে; লাইভে নিরাপদ সার্ভার স্টোরেজে (Supabase Storage, শুধু অ্যাডমিনের প্রবেশাধিকার) রাখতে হবে — NID/সার্টিফিকেট কখনো প্রকাশ্যে দেখানো হবে না।</p></div>
+<div class="card"><h3>🧑 রোগী নিবন্ধন</h3>
+<label>নাম</label><input id="pName">
+<label>বয়স</label><input id="pAge" type="number" min="0">
+<label>লিঙ্গ</label><select id="pGender"><option>পুরুষ</option><option>মহিলা</option><option>অন্যান্য</option></select>
+<label>মোবাইল</label><input id="pPhone" placeholder="01XXXXXXXXX">
+<label>জেলা</label><select id="pDist"></select>
+<p><button onclick="registerPatient()">নিবন্ধন করুন</button></p>
+<div id="patientInfo" class="muted"></div></div>
+</div></section>
+
+<section id="adminVerify"><h2>🛡️ অ্যাডমিন যাচাই প্যানেল</h2><div class="card">
+<p class="muted">ডেমো প্যানেল (এই ডিভাইসের তথ্য)। লাইভে শুধু অ্যাডমিন লগইনেই এই প্যানেল খুলবে। প্রতিটি আবেদনে BMDC নম্বর <a href="https://www.bmdc.org.bd/" target="_blank" rel="noopener">bmdc.org.bd</a>-তে রেজিস্টার খুঁজে মিলিয়ে, সার্টিফিকেট, NID ও ছবি দেখে চেকলিস্টের <strong>সবগুলোতে টিক</strong> দিলেই কেবল অনুমোদন বাটন চালু হবে।</p>
+<div id="adminList"></div>
+</div></section>
+
+<section id="appointment"><h2>অ্যাপয়েন্টমেন্ট বুকিং</h2><div class="card">
+<div class="row"><div><label>রোগীর নাম</label><input id="aName"></div>
+<div><label>যাচাইকৃত ডাক্তার *</label><select id="aDoctor"></select><p class="muted" id="apptDoctorNote"></p></div></div>
+<div class="row"><div><label>তারিখ</label><input id="aDate" type="date"></div>
+<div><label>মোবাইল</label><input id="aPhone"></div></div>
+<label>সময় বেছে নিন</label><div id="slots"></div>
+<label>উপসর্গ / সমস্যা</label><textarea id="aSymptoms" rows="3" placeholder="কী সমস্যা, কতদিন ধরে..."></textarea>
+<p><button onclick="bookAppointment()">বুকিং করুন</button></p>
+<div id="apptList"></div>
+</div></section>
+
+<section id="video"><h2>ভিডিও পরামর্শ</h2><div class="card">
+<p class="muted">অ্যাপয়েন্টমেন্ট নিশ্চিত হলে রুম কোড পাবেন। কোড বসিয়ে ভিডিও কলে যোগ দিন (Jitsi Meet)।</p>
+<div class="search"><input id="roomCode" placeholder="রুম কোড (যেমন: doctor-abc123)">
+<button onclick="genRoom()">কোড বানান</button><button onclick="joinVideo()">🎥 যোগ দিন</button></div>
+<div id="videoBox" style="margin-top:14px"></div>
+</div></section>
+
+<section><h2>প্রেসক্রিপশন প্যাড</h2><div class="card">
+<p class="muted">ডাক্তারদের জন্য — লিখে প্রিন্ট/PDF করুন।</p>
+<div class="row"><div><label>ডাক্তারের নাম ও BMDC নম্বর</label><input id="rxDoctor"></div>
+<div><label>রোগীর নাম, বয়স</label><input id="rxPatient"></div></div>
+<label>রোগ নির্ণয়</label><input id="rxDiag">
+<label>ওষুধ (প্রতি লাইনে একটি)</label><textarea id="rxMeds" rows="4" placeholder="Tab. Napa 500mg — ১+১+১, ৫ দিন"></textarea>
+<label>পরামর্শ</label><textarea id="rxAdvice" rows="2"></textarea>
+<p><button onclick="makeRx()">প্রেসক্রিপশন তৈরি করুন</button> <button class="ghost" onclick="window.print()">🖨️ প্রিন্ট / PDF</button></p>
+<div id="rxPreview"></div>
+</div></section>
+
+<section><h2>স্বাস্থ্য রেকর্ড</h2><div class="card">
+<div class="row"><div><label>তারিখ</label><input id="hDate" type="date"></div>
+<div><label>রক্তচাপ (যেমন 120/80)</label><input id="hBp"></div></div>
+<div class="row"><div><label>সুগার (mmol/L)</label><input id="hSugar" type="number" step="0.1"></div>
+<div><label>ওজন (কেজি)</label><input id="hWeight" type="number" step="0.1"></div></div>
+<p><button onclick="addHealth()">যোগ করুন</button></p>
+<div id="healthChart"></div><div id="healthList"></div>
+</div></section>
+
+<section><div class="grid">
+<div class="card"><h3>💊 ওষুধ রিমাইন্ডার</h3>
+<label>ওষুধের নাম</label><input id="mName">
+<label>সময়</label><input id="mTime" type="time">
+<p><button onclick="addReminder()">রিমাইন্ডার যোগ করুন</button></p>
+<div id="reminderList"></div>
+<p class="muted">পেজ খোলা থাকলে সময় হলে জানাবে। ব্রাউজার নোটিফিকেশনের অনুমতি দিলে আরও ভালো।</p></div>
+<div class="card"><h3>⚖️ BMI ক্যালকুলেটর</h3>
+<label>ওজন (কেজি)</label><input id="bmiW" type="number" step="0.1">
+<label>উচ্চতা (সেমি)</label><input id="bmiH" type="number" step="0.1">
+<p><button onclick="calcBmi()">হিসাব করুন</button></p>
+<div id="bmiResult"></div></div>
+</div></section>
+
+<section><h2>জরুরি নম্বর (বাংলাদেশ)</h2><div class="emergency">
+<p>🚨 <strong>জাতীয় জরুরি সেবা: ৯৯৯</strong> (পুলিশ, ফায়ার, অ্যাম্বুলেন্স)</p>
+<p>🏥 স্বাস্থ্য বাতায়ন: <strong>১৬২৬৩</strong> &nbsp;|&nbsp; সরকারি তথ্য সেবা: <strong>৩৩৩</strong></p>
+<p>জরুরি অবস্থায় অনলাইনে অপেক্ষা না করে সরাসরি হাসপাতালে যান।</p>
+</div></section>
+
+<section><h2>স্বাস্থ্য টিপস</h2><div class="grid" id="tipsGrid"></div></section>
+
+
+<section id="services"><h2>🩺 সব স্বাস্থ্য সেবা (৪০টি)</h2>
+<div class="alert">🚨 জরুরি অবস্থায় এখানে অপেক্ষা না করে হাসপাতালে যান / ৯৯৯-এ কল করুন। অনলাইন সেবা জরুরি চিকিৎসার বিকল্প নয়।</div>
+<div class="grid" style="margin-top:14px"><div class="card"><div class="icon">🧪</div><h3>ল্যাব টেস্ট বুকিং</h3><p class="muted">বাসা থেকে নমুনা সংগ্রহ ও রিপোর্ট অনলাইনে। টেস্ট: CBC, সুগার (FBS/RBS), HbA1c, লিপিড প্রোফা…</p><a class="btn ghost" href="#svc-lab">খুলুন</a></div><div class="card"><div class="icon">💊</div><h3>ওষুধ ডেলিভারি</h3><p class="muted">প্রেসক্রিপশন অনুযায়ী ফার্মেসি থেকে ওষুধ বাসায় পৌঁছে দেওয়া। ফার্মাসিস্ট প্রেসক্রিপশন যাচ…</p><a class="btn ghost" href="#svc-med">খুলুন</a></div><div class="card"><div class="icon">👩‍⚕️</div><h3>নার্স/কেয়ারগিভার বাসায়</h3><p class="muted">ইনজেকশন, ড্রেসিং, ক্যানুলা, বয়স্ক/রোগীর যত্ন — যাচাইকৃত নার্স/কেয়ারগিভার।…</p><a class="btn ghost" href="#svc-nurse">খুলুন</a></div><div class="card"><div class="icon">🚑</div><h3>অ্যাম্বুলেন্স বুকিং</h3><p class="muted">রোগী পরিবহনের জন্য অ্যাম্বুলেন্স অনুরোধ।…</p><a class="btn ghost" href="#svc-amb">খুলুন</a></div><div class="card"><div class="icon">🧘</div><h3>মানসিক স্বাস্থ্য পরামর্শ</h3><p class="muted">দুশ্চিন্তা, বিষণ্ণতা, ঘুমের সমস্যা — যাচাইকৃত মানসিক স্বাস্থ্য বিশেষজ্ঞের সঙ্গে গোপনীয় ভি…</p><a class="btn ghost" href="#svc-mind">খুলুন</a></div><div class="card"><div class="icon">🤰</div><h3>মা ও শিশু যত্ন</h3><p class="muted">গর্ভাবস্থা, প্রসব-পরবর্তী যত্ন, বুকের দুধ, শিশুর খাবার ও টিকা বিষয়ে পরামর্শ।…</p><a class="btn ghost" href="#svc-momchild">খুলুন</a></div><div class="card"><div class="icon">🩸</div><h3>ডায়াবেটিস/প্রেশার প্যাকেজ</h3><p class="muted">নিয়মিত সুগার/BP চেকআপ, রিপোর্ট পর্যালোচনা ও ডাক্তারের ফলো-আপ প্যাকেজ।…</p><a class="btn ghost" href="#svc-chronic">খুলুন</a></div><div class="card"><div class="icon">🔍</div><h3>Second Opinion (দ্বিতীয় মতামত)</h3><p class="muted">আগের রিপোর্ট/প্রেসক্রিপশন দেখিয়ে আরেকজন যাচাইকৃত বিশেষজ্ঞের মতামত নিন।…</p><a class="btn ghost" href="#svc-second">খুলুন</a></div><div class="card"><div class="icon">🏥</div><h3>হাসপাতাল/ক্লিনিক ডিরেক্টরি</h3><p class="muted">যাচাইকৃত হাসপাতাল/ক্লিনিকের তালিকা। নতুন প্রতিষ্ঠান যোগ করলে অ্যাডমিন যাচাইয়ের পর প্রকাশ …</p><a class="btn ghost" href="#svc-hospital">খুলুন</a></div><div class="card"><div class="icon">🛡️</div><h3>স্বাস্থ্য বীমা তথ্য</h3><p class="muted">স্বাস্থ্য বীমা কীভাবে কাজ করে, কী কী দেখে কিনবেন — সাধারণ তথ্য। আমরা বীমা বিক্রি করি না; শ…</p><a class="btn ghost" href="#svc-insurance">খুলুন</a></div><div class="card"><div class="icon">👁️</div><h3>চোখ/দাঁত বুকিং</h3><p class="muted">চোখ ও দাঁতের যাচাইকৃত ডাক্তারের অ্যাপয়েন্টমেন্ট।…</p><a class="btn ghost" href="#svc-eyedental">খুলুন</a></div><div class="card"><div class="icon">🏃</div><h3>ফিজিওথেরাপি বাসায়</h3><p class="muted">কোমর/ঘাড় ব্যথা, স্ট্রোক-পরবর্তী, খেলার আঘাত — বাসায় ফিজিওথেরাপি সেশন।…</p><a class="btn ghost" href="#svc-physio">খুলুন</a></div><div class="card"><div class="icon">💉</div><h3>টিকা রিমাইন্ডার</h3><p class="muted">শিশুর জন্মতারিখ দিলে EPI টিকার আনুমানিক তারিখ হিসাব করে দেখাবে। সরকারি টিকাকেন্দ্রে তারিখ …</p><a class="btn ghost" href="#svc-vaccine">খুলুন</a></div><div class="card"><div class="icon">🩸</div><h3>রক্তদাতা খোঁজা</h3><p class="muted">রক্তদাতা হিসেবে নিবন্ধন করুন বা গ্রুপ+জেলা দিয়ে খুঁজুন। গোপনীয়তা: নম্বর দেখানো হবে শুধু …</p><a class="btn ghost" href="#svc-donor">খুলুন</a></div><div class="card"><div class="icon">🥗</div><h3>ওজন/ডায়েট</h3><p class="muted">ওজন কমানো/বাড়ানো ও সুষম খাবারের পরিকল্পনা। ক্যালরি হিসাব সাধারণ ধারণা মাত্র।…</p><a class="btn ghost" href="#svc-diet">খুলুন</a></div><div class="card"><div class="icon">😴</div><h3>ঘুম পরামর্শ</h3><p class="muted">অনিদ্রা, নাক ডাকা, ঘুমের রুটিন নিয়ে পরামর্শ।…</p><a class="btn ghost" href="#svc-sleep">খুলুন</a></div><div class="card"><div class="icon">🧴</div><h3>চর্ম/চুল</h3><p class="muted">চর্মরোগ, চুল পড়া, ব্রণ — যাচাইকৃত চর্ম বিশেষজ্ঞের পরামর্শ। ছবি পাঠালে ডাক্তার দেখে বলতে প…</p><a class="btn ghost" href="#svc-skin">খুলুন</a></div><div class="card"><div class="icon">👴</div><h3>বয়স্ক যত্ন প্যাকেজ</h3><p class="muted">বয়স্কদের নিয়মিত চেকআপ, ওষুধ মনে করিয়ে দেওয়া, কেয়ারগিভার ও ডাক্তার ফলো-আপ।…</p><a class="btn ghost" href="#svc-elderly">খুলুন</a></div><div class="card"><div class="icon">🦟</div><h3>ডেঙ্গু/করোনা সতর্কতা</h3><p class="muted">সাধারণ সতর্কতামূলক তথ্য — রোগ নির্ণয় নয়। জ্বর হলে পরীক্ষা করুন; সতর্ক লক্ষণ দেখলে হাসপাত…</p><a class="btn ghost" href="#svc-dengue">খুলুন</a></div><div class="card"><div class="icon">🎙️</div><h3>ডাক্তারের লাইভ স্বাস্থ্য আলোচনা</h3><p class="muted">যাচাইকৃত ডাক্তারের লাইভ আলোচনা — বিষয়, তারিখ ও Jitsi রুম। প্রশ্ন আগেই পাঠাতে পারেন।…</p><a class="btn ghost" href="#svc-livedisc">খুলুন</a></div><div class="card"><div class="icon">🤰</div><h3>গর্ভবতী চেকআপ ট্র্যাকার</h3><p class="muted">শেষ মাসিকের তারিখ (LMP) দিলে সপ্তাহ ও সম্ভাব্য প্রসবের তারিখ হিসাব হবে; চেকআপ লগ রাখুন। হি…</p><a class="btn ghost" href="#svc-pregnancy">খুলুন</a></div><div class="card"><div class="icon">👶</div><h3>শিশুর বৃদ্ধি চার্ট</h3><p class="muted">শিশুর বয়স অনুযায়ী ওজন/উচ্চতা লগ ও গ্রাফ। উদ্বেগ থাকলে শিশু বিশেষজ্ঞ দেখান।…</p><a class="btn ghost" href="#svc-childgrowth">খুলুন</a></div><div class="card"><div class="icon">🌸</div><h3>পিরিয়ড ট্র্যাকার</h3><p class="muted">শেষ পিরিয়ডের তারিখ ও চক্র দিলে পরের তারিখের আনুমানিক হিসাব। 🔒 তথ্য শুধু এই ডিভাইসে (local…</p><a class="btn ghost" href="#svc-period">খুলুন</a></div><div class="card"><div class="icon">🚭</div><h3>ধূমপান ছাড়া</h3><p class="muted">ছাড়ার তারিখ ঠিক করুন, কতদিন হলো ও কত টাকা বাঁচল দেখুন, প্রয়োজনে পরামর্শ নিন।…</p><a class="btn ghost" href="#svc-smoking">খুলুন</a></div><div class="card"><div class="icon">🧘</div><h3>ব্যায়াম/যোগ ক্লাস</h3><p class="muted">অনলাইন ব্যায়াম ও যোগ ক্লাসের বুকিং ও সাপ্তাহিক পরিকল্পনা। হৃদরোগ/গর্ভাবস্থায় ডাক্তারের অ…</p><a class="btn ghost" href="#svc-exercise">খুলুন</a></div><div class="card"><div class="icon">⛑️</div><h3>প্রাথমিক চিকিৎসা গাইড</h3><p class="muted">পোড়া, কাটা, গলায় কিছু আটকানো, অজ্ঞান — প্রাথমিক করণীয়। এটি জরুরি চিকিৎসার বিকল্প নয়।…</p><a class="btn ghost" href="#svc-firstaid">খুলুন</a></div><div class="card"><div class="icon">💊</div><h3>ওষুধের সাধারণ তথ্য</h3><p class="muted">সাধারণ ওষুধের ব্যবহার ও সতর্কতা খুঁজুন। এটি প্রেসক্রিপশন নয় — ডাক্তারের পরামর্শ ছাড়া ওষু…</p><a class="btn ghost" href="#svc-medinfo">খুলুন</a></div><div class="card"><div class="icon">🛏️</div><h3>হাসপাতাল সিট/ICU তথ্য</h3><p class="muted">হাসপাতালের সিট/ICU খালি তথ্য — হাসপাতাল নিজে আপডেট দেবে। তথ্য বদলাতে পারে, যাওয়ার আগে ফোন…</p><a class="btn ghost" href="#svc-icu">খুলুন</a></div><div class="card"><div class="icon">🌍</div><h3>প্রবাসী রোগী</h3><p class="muted">বিদেশ থেকে বাংলাদেশি ডাক্তারের পরামর্শ — আপনার দেশের সময় অনুযায়ী অ্যাপয়েন্টমেন্ট।…</p><a class="btn ghost" href="#svc-expat">খুলুন</a></div><div class="card"><div class="icon">👩‍⚕️</div><h3>মহিলা ডাক্তার ব্যাচ</h3><p class="muted">শুধু যাচাইকৃত মহিলা ডাক্তারের কাছে পরামর্শের অনুরোধ — গাইনি ও সাধারণ সমস্যায়।…</p><a class="btn ghost" href="#svc-womendoc">খুলুন</a></div><div class="card"><div class="icon">🎗️</div><h3>ক্যান্সার/কিডনি সাপোর্ট গ্রুপ</h3><p class="muted">একই রোগে আক্রান্তদের পারস্পরিক সহায়তা ও ডাক্তারের গাইডেন্স সেশন।…</p><a class="btn ghost" href="#svc-supportgroup">খুলুন</a></div><div class="card"><div class="icon">♿</div><h3>প্রতিবন্ধী সেবা তথ্য</h3><p class="muted">প্রতিবন্ধী ব্যক্তিদের সেবা, সহায়ক যন্ত্র, থেরাপি ও সরকারি সুযোগের তথ্য।…</p><a class="btn ghost" href="#svc-disability">খুলুন</a></div><div class="card"><div class="icon">🗣️</div><h3>শ্রবণ/কথা থেরাপি</h3><p class="muted">শ্রবণ পরীক্ষা, হিয়ারিং এইড পরামর্শ ও স্পিচ থেরাপি সেশন।…</p><a class="btn ghost" href="#svc-speech">খুলুন</a></div><div class="card"><div class="icon">🍎</div><h3>পুষ্টিবিদ</h3><p class="muted">যাচাইকৃত পুষ্টিবিদের ডায়েট চার্ট ও ফলো-আপ।…</p><a class="btn ghost" href="#svc-nutritionist">খুলুন</a></div><div class="card"><div class="icon">🌿</div><h3>হোমিওপ্যাথি/আয়ুর্বেদ বিভাগ</h3><p class="muted">নিবন্ধিত হোমিওপ্যাথি/আয়ুর্বেদ চিকিৎসকের পরামর্শ। যাচাই: নিবন্ধন নম্বর ও সার্টিফিকেট ছাড়া…</p><a class="btn ghost" href="#svc-homeo">খুলুন</a></div><div class="card"><div class="icon">🐾</div><h3>পশু চিকিৎসক</h3><p class="muted">গরু, ছাগল, হাঁস-মুরগি, বিড়াল-কুকুরের জন্য ভেটেরিনারি পরামর্শ।…</p><a class="btn ghost" href="#svc-vet">খুলুন</a></div><div class="card"><div class="icon">🏕️</div><h3>স্বাস্থ্য ক্যাম্প ঘোষণা</h3><p class="muted">বিনামূল্যে/স্বল্পমূল্যে স্বাস্থ্য ক্যাম্পের ঘোষণা দিন বা ক্যাম্পে নাম লেখান।…</p><a class="btn ghost" href="#svc-camp">খুলুন</a></div><div class="card"><div class="icon">👨‍👩‍👧</div><h3>রোগীর পরিবার গাইড</h3><p class="muted">বাসায় রোগীর যত্ন, ওষুধের রুটিন, ডাক্তারের কাছে কী জিজ্ঞেস করবেন — পরিবারের জন্য গাইড ও পর…</p><a class="btn ghost" href="#svc-familyguide">খুলুন</a></div><div class="card"><div class="icon">🗂️</div><h3>মেডিকেল রিপোর্ট সংরক্ষণ</h3><p class="muted">রিপোর্ট/প্রেসক্রিপশনের ছবি/PDF সংরক্ষণ করুন। 🔒 ডেমোতে শুধু এই ডিভাইসে থাকে; লাইভে private …</p><a class="btn ghost" href="#svc-reportvault">খুলুন</a></div><div class="card"><div class="icon">📊</div><h3>ডাক্তার আয় রিপোর্ট ও র‍্যাংকিং</h3><p class="muted">যাচাইকৃত ডাক্তারদের আয় (৮৫%) ও র‍্যাংকিং — আসল অ্যাপয়েন্টমেন্ট/রিভিউ তথ্য থেকে। তথ্য না …</p><a class="btn ghost" href="#svc-docincome">খুলুন</a></div></div></section>
+<section id="svc-lab"><h2>🧪 ল্যাব টেস্ট বুকিং</h2><div class="card">
+<p>বাসা থেকে নমুনা সংগ্রহ ও রিপোর্ট অনলাইনে। টেস্ট: CBC, সুগার (FBS/RBS), HbA1c, লিপিড প্রোফাইল, কিডনি (ক্রিয়েটিনিন), লিভার (SGPT), থাইরয়েড (TSH), ইউরিন, ডেঙ্গু NS1, ECG, আলট্রাসনোগ্রাম।</p><div class="row"><div><label>নাম *</label><input id="labName" type="text"></div><div><label>মোবাইল *</label><input id="labPhone" type="tel"></div><div><label>টেস্ট বেছে নিন *</label><select id="labType"><option>CBC</option><option>সুগার (FBS)</option><option>সুগার (RBS)</option><option>HbA1c</option><option>লিপিড প্রোফাইল</option><option>ক্রিয়েটিনিন</option><option>SGPT</option><option>TSH</option><option>ইউরিন পরীক্ষা</option><option>ডেঙ্গু NS1</option><option>ECG</option><option>আলট্রাসনোগ্রাম</option><option>অন্যান্য</option></select></div><div><label>বাসা থেকে নমুনা?</label><select id="labHome"><option>হ্যাঁ, বাসা থেকে নিন</option><option>না, ল্যাবে যাব</option></select></div><div><label>তারিখ</label><input id="labDate" type="date"></div><div><label>সময়</label><input id="labTime" type="time"></div><div><label>ঠিকানা</label><textarea id="labAddress" rows="2"></textarea></div></div><p><button onclick="svcSubmit('lab')">টেস্ট বুক করুন</button></p>
+<p class="muted">পেমেন্ট: বিকাশ/নগদ 01890841967-এ আগাম (escrow); সেবাদাতা ৮৫%, প্ল্যাটফর্ম কমিশন ১৫%। দাম নিশ্চিত না করে পেমেন্ট করবেন না। রিপোর্ট এলে বুকিংয়ের নিচে আপলোড/দেখা যাবে।</p><div id="svcList-lab"></div></div></section>
+<section id="svc-med"><h2>💊 ওষুধ ডেলিভারি</h2><div class="card">
+<p>প্রেসক্রিপশন অনুযায়ী ফার্মেসি থেকে ওষুধ বাসায় পৌঁছে দেওয়া। ফার্মাসিস্ট প্রেসক্রিপশন যাচাই করবেন; বৈধ প্রেসক্রিপশন ছাড়া নিয়ন্ত্রিত ওষুধ দেওয়া হবে না।</p><div class="row"><div><label>নাম *</label><input id="medName" type="text"></div><div><label>মোবাইল *</label><input id="medPhone" type="tel"></div><div><label>ঠিকানা</label><textarea id="medAddress" rows="2"></textarea></div><div><label>ওষুধের তালিকা *</label><textarea id="medMeds" rows="2"></textarea></div><div><label>প্রেসক্রিপশনের ছবি/PDF (ছবি/PDF, সর্বোচ্চ ২ MB)</label><input id="medRx" type="file" accept="image/*,.pdf" onchange="previewSvcFile('med',this)"><div class="docpreview" id="prev-med"></div></div><div><label>ডেলিভারির সময়</label><select id="medWhen"><option>যত দ্রুত সম্ভব</option><option>আজ সন্ধ্যায়</option><option>আগামীকাল</option></select></div></div><p><button onclick="svcSubmit('med')">অর্ডার করুন</button></p>
+<p class="muted">পেমেন্ট: বিকাশ/নগদ 01890841967-এ আগাম (escrow); সেবাদাতা ৮৫%, প্ল্যাটফর্ম কমিশন ১৫%। দাম নিশ্চিত না করে পেমেন্ট করবেন না।</p><div id="svcList-med"></div></div></section>
+<section id="svc-nurse"><h2>👩‍⚕️ নার্স/কেয়ারগিভার বাসায়</h2><div class="card">
+<p>ইনজেকশন, ড্রেসিং, ক্যানুলা, বয়স্ক/রোগীর যত্ন — যাচাইকৃত নার্স/কেয়ারগিভার।</p><div class="row"><div><label>নাম *</label><input id="nurseName" type="text"></div><div><label>মোবাইল *</label><input id="nursePhone" type="tel"></div><div><label>সেবা *</label><select id="nurseType"><option>ইনজেকশন</option><option>ড্রেসিং</option><option>ক্যানুলা/স্যালাইন</option><option>রোগীর যত্ন (কেয়ারগিভার)</option><option>বয়স্ক যত্ন</option><option>অন্যান্য</option></select></div><div><label>তারিখ</label><input id="nurseDate" type="date"></div><div><label>সময়</label><input id="nurseTime" type="time"></div><div><label>কতক্ষণ</label><select id="nurseDuration"><option>১ ঘণ্টা</option><option>৪ ঘণ্টা</option><option>৮ ঘণ্টা</option><option>২৪ ঘণ্টা</option><option>মাসিক</option></select></div><div><label>পছন্দ</label><select id="nurseGender"><option>যেকোনো</option><option>মহিলা নার্স</option><option>পুরুষ নার্স</option></select></div><div><label>ঠিকানা</label><textarea id="nurseAddress" rows="2"></textarea></div><div><label>বিস্তারিত</label><textarea id="nurseDetail" rows="2"></textarea></div></div><p><button onclick="svcSubmit('nurse')">বুক করুন</button></p>
+<p class="muted">পেমেন্ট: বিকাশ/নগদ 01890841967-এ আগাম (escrow); সেবাদাতা ৮৫%, প্ল্যাটফর্ম কমিশন ১৫%। দাম নিশ্চিত না করে পেমেন্ট করবেন না।</p><div id="svcList-nurse"></div></div></section>
+<section id="svc-amb"><h2>🚑 অ্যাম্বুলেন্স বুকিং</h2><div class="card">
+<p>রোগী পরিবহনের জন্য অ্যাম্বুলেন্স অনুরোধ।</p><div class="row"><div><label>নাম *</label><input id="ambName" type="text"></div><div><label>মোবাইল *</label><input id="ambPhone" type="tel"></div><div><label>কোথা থেকে নেবেন *</label><input id="ambFrom" type="text"></div><div><label>কোথায় যাবেন (হাসপাতাল) *</label><input id="ambTo" type="text"></div><div><label>তারিখ</label><input id="ambDate" type="date"></div><div><label>সময়</label><input id="ambTime" type="time"></div><div><label>অ্যাম্বুলেন্সের ধরন *</label><select id="ambType"><option>সাধারণ</option><option>অক্সিজেনসহ</option><option>ICU অ্যাম্বুলেন্স</option></select></div><div><label>বিস্তারিত</label><textarea id="ambDetail" rows="2"></textarea></div></div><p><button onclick="svcSubmit('amb')">অনুরোধ পাঠান</button></p>
+<p class="muted">🚨 জরুরি অবস্থায় এখানে অপেক্ষা না করে হাসপাতালে যান / ৯৯৯-এ কল করুন। অনলাইন সেবা জরুরি চিকিৎসার বিকল্প নয়। পেমেন্ট: বিকাশ/নগদ 01890841967-এ আগাম (escrow); সেবাদাতা ৮৫%, প্ল্যাটফর্ম কমিশন ১৫%। দাম নিশ্চিত না করে পেমেন্ট করবেন না।</p><div id="svcList-amb"></div></div></section>
+<section id="svc-mind"><h2>🧘 মানসিক স্বাস্থ্য পরামর্শ</h2><div class="card">
+<p>দুশ্চিন্তা, বিষণ্ণতা, ঘুমের সমস্যা — যাচাইকৃত মানসিক স্বাস্থ্য বিশেষজ্ঞের সঙ্গে গোপনীয় ভিডিও পরামর্শ। নিজের ক্ষতি করার চিন্তা এলে এখনই ৯৯৯/হাসপাতাল/বিশ্বস্ত কারো সাহায্য নিন।</p><div class="row"><div><label>নাম *</label><input id="mindName" type="text"></div><div><label>মোবাইল *</label><input id="mindPhone" type="tel"></div><div><label>বিষয় *</label><select id="mindType"><option>দুশ্চিন্তা/উদ্বেগ</option><option>বিষণ্ণতা</option><option>ঘুমের সমস্যা</option><option>সম্পর্ক/পারিবারিক</option><option>কাজের চাপ</option><option>অন্যান্য</option></select></div><div><label>তারিখ</label><input id="mindDate" type="date"></div><div><label>সময়</label><input id="mindTime" type="time"></div><div><label>বিস্তারিত</label><textarea id="mindDetail" rows="2"></textarea></div></div><p><button onclick="svcSubmit('mind')">পরামর্শ বুক করুন</button></p>
+<p class="muted">পেমেন্ট: বিকাশ/নগদ 01890841967-এ আগাম (escrow); সেবাদাতা ৮৫%, প্ল্যাটফর্ম কমিশন ১৫%। দাম নিশ্চিত না করে পেমেন্ট করবেন না।</p><div id="svcList-mind"></div></div></section>
+<section id="svc-momchild"><h2>🤰 মা ও শিশু যত্ন</h2><div class="card">
+<p>গর্ভাবস্থা, প্রসব-পরবর্তী যত্ন, বুকের দুধ, শিশুর খাবার ও টিকা বিষয়ে পরামর্শ।</p><div class="row"><div><label>নাম *</label><input id="momchildName" type="text"></div><div><label>মোবাইল *</label><input id="momchildPhone" type="tel"></div><div><label>সেবা *</label><select id="momchildType"><option>গর্ভাবস্থার চেকআপ পরামর্শ</option><option>প্রসব-পরবর্তী যত্ন</option><option>বুকের দুধ খাওয়ানো</option><option>শিশুর খাবার/পুষ্টি</option><option>টিকা বিষয়ে পরামর্শ</option><option>শিশুর সাধারণ অসুখ</option></select></div><div><label>মা/শিশুর বয়স</label><input id="momchildAge" type="text"></div><div><label>তারিখ</label><input id="momchildDate" type="date"></div><div><label>সময়</label><input id="momchildTime" type="time"></div><div><label>বিস্তারিত</label><textarea id="momchildDetail" rows="2"></textarea></div></div><p><button onclick="svcSubmit('momchild')">বুক করুন</button></p>
+<p class="muted">পেমেন্ট: বিকাশ/নগদ 01890841967-এ আগাম (escrow); সেবাদাতা ৮৫%, প্ল্যাটফর্ম কমিশন ১৫%। দাম নিশ্চিত না করে পেমেন্ট করবেন না। 🚨 জরুরি অবস্থায় এখানে অপেক্ষা না করে হাসপাতালে যান / ৯৯৯-এ কল করুন। অনলাইন সেবা জরুরি চিকিৎসার বিকল্প নয়।</p><div id="svcList-momchild"></div></div></section>
+<section id="svc-chronic"><h2>🩸 ডায়াবেটিস/প্রেশার প্যাকেজ</h2><div class="card">
+<p>নিয়মিত সুগার/BP চেকআপ, রিপোর্ট পর্যালোচনা ও ডাক্তারের ফলো-আপ প্যাকেজ।</p><div class="row"><div><label>নাম *</label><input id="chronicName" type="text"></div><div><label>মোবাইল *</label><input id="chronicPhone" type="tel"></div><div><label>প্যাকেজ *</label><select id="chronicType"><option>মাসিক (১ বার ফলো-আপ)</option><option>৩ মাস (৩ বার ফলো-আপ)</option><option>৬ মাস (৬ বার ফলো-আপ)</option></select></div><div><label>সমস্যা *</label><select id="chronicProblem"><option>ডায়াবেটিস</option><option>উচ্চ রক্তচাপ</option><option>দুটোই</option></select></div><div><label>সর্বশেষ সুগার/BP</label><input id="chronicReading" type="text"></div><div><label>তারিখ</label><input id="chronicDate" type="date"></div><div><label>বিস্তারিত</label><textarea id="chronicDetail" rows="2"></textarea></div></div><p><button onclick="svcSubmit('chronic')">প্যাকেজ নিন</button></p>
+<p class="muted">পেমেন্ট: বিকাশ/নগদ 01890841967-এ আগাম (escrow); সেবাদাতা ৮৫%, প্ল্যাটফর্ম কমিশন ১৫%। দাম নিশ্চিত না করে পেমেন্ট করবেন না।</p><div id="svcList-chronic"></div></div></section>
+<section id="svc-second"><h2>🔍 Second Opinion (দ্বিতীয় মতামত)</h2><div class="card">
+<p>আগের রিপোর্ট/প্রেসক্রিপশন দেখিয়ে আরেকজন যাচাইকৃত বিশেষজ্ঞের মতামত নিন।</p><div class="row"><div><label>নাম *</label><input id="secondName" type="text"></div><div><label>মোবাইল *</label><input id="secondPhone" type="tel"></div><div><label>কোন বিভাগের বিশেষজ্ঞ *</label><input id="secondSpec" type="text"></div><div><label>রিপোর্ট/প্রেসক্রিপশন আপলোড (ছবি/PDF, সর্বোচ্চ ২ MB)</label><input id="secondReport" type="file" accept="image/*,.pdf" onchange="previewSvcFile('second',this)"><div class="docpreview" id="prev-second"></div></div><div><label>আপনার প্রশ্ন *</label><textarea id="secondQuestion" rows="2"></textarea></div></div><p><button onclick="svcSubmit('second')">মতামত চান</button></p>
+<p class="muted">পেমেন্ট: বিকাশ/নগদ 01890841967-এ আগাম (escrow); সেবাদাতা ৮৫%, প্ল্যাটফর্ম কমিশন ১৫%। দাম নিশ্চিত না করে পেমেন্ট করবেন না।</p><div id="svcList-second"></div></div></section>
+<section id="svc-hospital"><h2>🏥 হাসপাতাল/ক্লিনিক ডিরেক্টরি</h2><div class="card">
+<p>যাচাইকৃত হাসপাতাল/ক্লিনিকের তালিকা। নতুন প্রতিষ্ঠান যোগ করলে অ্যাডমিন যাচাইয়ের পর প্রকাশ হবে — ভুয়া তথ্য প্রকাশ হয় না।</p><div class="search"><input id="hospQuery" placeholder="নাম/জেলা দিয়ে খুঁজুন"><button onclick="renderHospitals()">খুঁজুন</button></div><div id="hospitalDirectory"></div><h4>যাচাই অপেক্ষমাণ আবেদন (অ্যাডমিন)</h4><div class="row"><div><label>প্রতিষ্ঠানের নাম *</label><input id="hospitalName" type="text"></div><div><label>ধরন *</label><select id="hospitalType"><option>হাসপাতাল</option><option>ক্লিনিক</option><option>ডায়াগনস্টিক সেন্টার</option><option>চেম্বার</option></select></div><div><label>জেলা *</label><input id="hospitalDistrict" type="text"></div><div><label>ঠিকানা</label><textarea id="hospitalAddress" rows="2"></textarea></div><div><label>মোবাইল *</label><input id="hospitalPhone" type="tel"></div><div><label>সেবাসমূহ</label><textarea id="hospitalServices" rows="2"></textarea></div></div><p><button onclick="svcSubmit('hospital')">যাচাইয়ের জন্য জমা দিন</button></p>
+<p class="muted">তথ্য যোগ করা ফ্রি; যাচাই ছাড়া প্রকাশ নয়।</p><div id="svcList-hospital"></div></div></section>
+<section id="svc-insurance"><h2>🛡️ স্বাস্থ্য বীমা তথ্য</h2><div class="card">
+<p>স্বাস্থ্য বীমা কীভাবে কাজ করে, কী কী দেখে কিনবেন — সাধারণ তথ্য। আমরা বীমা বিক্রি করি না; শর্তাবলি কোম্পানির কাছ থেকে যাচাই করে নিন।</p><ul><li>দেখুন: কোন হাসপাতালে ক্যাশলেস, বার্ষিক সীমা, অপেক্ষার সময় (waiting period), আগে থেকে থাকা রোগ কভার হয় কিনা, ক্লেইম প্রক্রিয়া।</li><li>কম প্রিমিয়াম মানেই ভালো নয় — শর্তাবলি পড়ে সিদ্ধান্ত নিন।</li></ul><div class="row"><div><label>নাম *</label><input id="insuranceName" type="text"></div><div><label>মোবাইল *</label><input id="insurancePhone" type="tel"></div><div><label>বয়স</label><input id="insuranceAge" type="number"></div><div><label>পরিবারের সদস্য সংখ্যা</label><input id="insuranceMembers" type="number"></div><div><label>মাসিক বাজেট (টাকা)</label><input id="insuranceBudget" type="number"></div><div><label>কী ধরনের কভারেজ চান *</label><select id="insuranceType"><option>হাসপাতাল ভর্তি</option><option>বহির্বিভাগ (OPD)</option><option>দুটোই</option><option>জানি না, জানতে চাই</option></select></div></div><p><button onclick="svcSubmit('insurance')">তথ্য চান</button></p>
+<p class="muted">তথ্য সেবা ফ্রি; কোনো কোম্পানির পক্ষে প্রতিশ্রুতি দেওয়া হয় না।</p><div id="svcList-insurance"></div></div></section>
+<section id="svc-eyedental"><h2>👁️ চোখ/দাঁত বুকিং</h2><div class="card">
+<p>চোখ ও দাঁতের যাচাইকৃত ডাক্তারের অ্যাপয়েন্টমেন্ট।</p><div class="row"><div><label>নাম *</label><input id="eyedentalName" type="text"></div><div><label>মোবাইল *</label><input id="eyedentalPhone" type="tel"></div><div><label>বিভাগ *</label><select id="eyedentalType"><option>চোখ</option><option>দাঁত</option></select></div><div><label>সমস্যা *</label><input id="eyedentalProblem" type="text"></div><div><label>তারিখ</label><input id="eyedentalDate" type="date"></div><div><label>সময়</label><input id="eyedentalTime" type="time"></div><div><label>বিস্তারিত</label><textarea id="eyedentalDetail" rows="2"></textarea></div></div><p><button onclick="svcSubmit('eyedental')">বুক করুন</button></p>
+<p class="muted">পেমেন্ট: বিকাশ/নগদ 01890841967-এ আগাম (escrow); সেবাদাতা ৮৫%, প্ল্যাটফর্ম কমিশন ১৫%। দাম নিশ্চিত না করে পেমেন্ট করবেন না।</p><div id="svcList-eyedental"></div></div></section>
+<section id="svc-physio"><h2>🏃 ফিজিওথেরাপি বাসায়</h2><div class="card">
+<p>কোমর/ঘাড় ব্যথা, স্ট্রোক-পরবর্তী, খেলার আঘাত — বাসায় ফিজিওথেরাপি সেশন।</p><div class="row"><div><label>নাম *</label><input id="physioName" type="text"></div><div><label>মোবাইল *</label><input id="physioPhone" type="tel"></div><div><label>সমস্যা *</label><select id="physioType"><option>কোমর ব্যথা</option><option>ঘাড়/কাঁধ ব্যথা</option><option>হাঁটু ব্যথা</option><option>স্ট্রোক-পরবর্তী পুনর্বাসন</option><option>খেলার আঘাত</option><option>অন্যান্য</option></select></div><div><label>তারিখ</label><input id="physioDate" type="date"></div><div><label>সময়</label><input id="physioTime" type="time"></div><div><label>সেশন সংখ্যা</label><select id="physioSessions"><option>১টি</option><option>৫টি</option><option>১০টি</option></select></div><div><label>ঠিকানা</label><textarea id="physioAddress" rows="2"></textarea></div><div><label>বিস্তারিত</label><textarea id="physioDetail" rows="2"></textarea></div></div><p><button onclick="svcSubmit('physio')">বুক করুন</button></p>
+<p class="muted">পেমেন্ট: বিকাশ/নগদ 01890841967-এ আগাম (escrow); সেবাদাতা ৮৫%, প্ল্যাটফর্ম কমিশন ১৫%। দাম নিশ্চিত না করে পেমেন্ট করবেন না।</p><div id="svcList-physio"></div></div></section>
+<section id="svc-vaccine"><h2>💉 টিকা রিমাইন্ডার</h2><div class="card">
+<p>শিশুর জন্মতারিখ দিলে EPI টিকার আনুমানিক তারিখ হিসাব করে দেখাবে। সরকারি টিকাকেন্দ্রে তারিখ নিশ্চিত করে নিন।</p><div id="vaccineResult"></div><div class="row"><div><label>শিশুর নাম *</label><input id="vaccineChild" type="text"></div><div><label>জন্মতারিখ *</label><input id="vaccineDob" type="date"></div><div><label>মোবাইল *</label><input id="vaccinePhone" type="tel"></div></div><p><button onclick="svcSubmit('vaccine')">টিকার তারিখ দেখুন</button></p>
+<p class="muted">ফ্রি টুল; টিকা সরকারি কেন্দ্রে বিনামূল্যে পাওয়া যায়।</p><div id="svcList-vaccine"></div></div></section>
+<section id="svc-donor"><h2>🩸 রক্তদাতা খোঁজা</h2><div class="card">
+<p>রক্তদাতা হিসেবে নিবন্ধন করুন বা গ্রুপ+জেলা দিয়ে খুঁজুন। গোপনীয়তা: নম্বর দেখানো হবে শুধু দাতা সম্মতি দিলে; রক্ত কেনাবেচা সম্পূর্ণ নিষেধ।</p><div class="row"><div><label>গ্রুপ দিয়ে খুঁজুন</label><select id="donorGroup"><option value="">সব গ্রুপ</option></select></div><div><label>জেলা দিয়ে খুঁজুন</label><input id="donorDistrictQ" placeholder="জেলার নাম"></div></div><p><button class="ghost" onclick="renderDonors()">🔍 দাতা খুঁজুন</button></p><div id="donorResults"></div><div class="row"><div><label>নাম *</label><input id="donorName" type="text"></div><div><label>রক্তের গ্রুপ *</label><select id="donorType"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div><div><label>জেলা *</label><input id="donorDistrict" type="text"></div><div><label>মোবাইল *</label><input id="donorPhone" type="tel"></div><div><label>নম্বর প্রকাশে সম্মতি</label><select id="donorConsent"><option>হ্যাঁ, নম্বর দেখানো যাবে</option><option>না, অ্যাডমিনের মাধ্যমে যোগাযোগ</option></select></div><div><label>শেষ রক্তদানের তারিখ</label><input id="donorLast" type="date"></div></div><p><button onclick="svcSubmit('donor')">দাতা হিসেবে নিবন্ধন</button></p>
+<p class="muted">🚨 জরুরি অবস্থায় এখানে অপেক্ষা না করে হাসপাতালে যান / ৯৯৯-এ কল করুন। অনলাইন সেবা জরুরি চিকিৎসার বিকল্প নয়।</p><div id="svcList-donor"></div></div></section>
+<section id="svc-diet"><h2>🥗 ওজন/ডায়েট</h2><div class="card">
+<p>ওজন কমানো/বাড়ানো ও সুষম খাবারের পরিকল্পনা। ক্যালরি হিসাব সাধারণ ধারণা মাত্র।</p><div class="row"><div><label>নাম *</label><input id="dietName" type="text"></div><div><label>মোবাইল *</label><input id="dietPhone" type="tel"></div><div><label>ওজন (কেজি)</label><input id="dietWeight" type="number"></div><div><label>উচ্চতা (সেমি)</label><input id="dietHeight" type="number"></div><div><label>বয়স</label><input id="dietAge" type="number"></div><div><label>লক্ষ্য *</label><select id="dietType"><option>ওজন কমানো</option><option>ওজন বাড়ানো</option><option>সুষম ডায়েট</option><option>ডায়াবেটিস ডায়েট</option></select></div><div><label>তারিখ</label><input id="dietDate" type="date"></div><div><label>বিস্তারিত</label><textarea id="dietDetail" rows="2"></textarea></div></div><p><button onclick="svcSubmit('diet')">পরামর্শ বুক করুন</button></p>
+<p class="muted">পেমেন্ট: বিকাশ/নগদ 01890841967-এ আগাম (escrow); সেবাদাতা ৮৫%, প্ল্যাটফর্ম কমিশন ১৫%। দাম নিশ্চিত না করে পেমেন্ট করবেন না।</p><div id="svcList-diet"></div></div></section>
+<section id="svc-sleep"><h2>😴 ঘুম পরামর্শ</h2><div class="card">
+<p>অনিদ্রা, নাক ডাকা, ঘুমের রুটিন নিয়ে পরামর্শ।</p><div class="row"><div><label>নাম *</label><input id="sleepName" type="text"></div><div><label>মোবাইল *</label><input id="sleepPhone" type="tel"></div><div><label>সমস্যা *</label><select id="sleepType"><option>ঘুম আসে না</option><option>মাঝরাতে ঘুম ভাঙে</option><option>নাক ডাকা/শ্বাস বন্ধ</option><option>দিনে ঘুম পায়</option><option>অন্যান্য</option></select></div><div><label>তারিখ</label><input id="sleepDate" type="date"></div><div><label>সময়</label><input id="sleepTime" type="time"></div><div><label>বিস্তারিত</label><textarea id="sleepDetail" rows="2"></textarea></div></div><p><button onclick="svcSubmit('sleep')">বুক করুন</button></p>
+<p class="muted">পেমেন্ট: বিকাশ/নগদ 01890841967-এ আগাম (escrow); সেবাদাতা ৮৫%, প্ল্যাটফর্ম কমিশন ১৫%। দাম নিশ্চিত না করে পেমেন্ট করবেন না।</p><div id="svcList-sleep"></div></div></section>
+<section id="svc-skin"><h2>🧴 চর্ম/চুল</h2><div class="card">
+<p>চর্মরোগ, চুল পড়া, ব্রণ — যাচাইকৃত চর্ম বিশেষজ্ঞের পরামর্শ। ছবি পাঠালে ডাক্তার দেখে বলতে পারবেন।</p><div class="row"><div><label>নাম *</label><input id="skinName" type="text"></div><div><label>মোবাইল *</label><input id="skinPhone" type="tel"></div><div><label>সমস্যা *</label><select id="skinType"><option>চর্মরোগ/চুলকানি</option><option>ব্রণ</option><option>চুল পড়া</option><option>দাগ/মেছতা</option><option>অন্যান্য</option></select></div><div><label>আক্রান্ত জায়গার ছবি (ছবি/PDF, সর্বোচ্চ ২ MB)</label><input id="skinPhoto" type="file" accept="image/*,.pdf" onchange="previewSvcFile('skin',this)"><div class="docpreview" id="prev-skin"></div></div><div><label>তারিখ</label><input id="skinDate" type="date"></div><div><label>সময়</label><input id="skinTime" type="time"></div><div><label>বিস্তারিত</label><textarea id="skinDetail" rows="2"></textarea></div></div><p><button onclick="svcSubmit('skin')">বুক করুন</button></p>
+<p class="muted">পেমেন্ট: বিকাশ/নগদ 01890841967-এ আগাম (escrow); সেবাদাতা ৮৫%, প্ল্যাটফর্ম কমিশন ১৫%। দাম নিশ্চিত না করে পেমেন্ট করবেন না।</p><div id="svcList-skin"></div></div></section>
+<section id="svc-elderly"><h2>👴 বয়স্ক যত্ন প্যাকেজ</h2><div class="card">
+<p>বয়স্কদের নিয়মিত চেকআপ, ওষুধ মনে করিয়ে দেওয়া, কেয়ারগিভার ও ডাক্তার ফলো-আপ।</p><div class="row"><div><label>নাম *</label><input id="elderlyName" type="text"></div><div><label>মোবাইল *</label><input id="elderlyPhone" type="tel"></div><div><label>রোগীর বয়স</label><input id="elderlyPatient" type="number"></div><div><label>প্যাকেজ *</label><select id="elderlyType"><option>মাসিক চেকআপ</option><option>সাপ্তাহিক কেয়ারগিভার</option><option>প্রতিদিনের যত্ন</option><option>শুধু ডাক্তার ফলো-আপ</option></select></div><div><label>ঠিকানা</label><textarea id="elderlyAddress" rows="2"></textarea></div><div><label>বিস্তারিত</label><textarea id="elderlyDetail" rows="2"></textarea></div></div><p><button onclick="svcSubmit('elderly')">প্যাকেজ নিন</button></p>
+<p class="muted">পেমেন্ট: বিকাশ/নগদ 01890841967-এ আগাম (escrow); সেবাদাতা ৮৫%, প্ল্যাটফর্ম কমিশন ১৫%। দাম নিশ্চিত না করে পেমেন্ট করবেন না।</p><div id="svcList-elderly"></div></div></section>
+<section id="svc-dengue"><h2>🦟 ডেঙ্গু/করোনা সতর্কতা</h2><div class="card">
+<p>সাধারণ সতর্কতামূলক তথ্য — রোগ নির্ণয় নয়। জ্বর হলে পরীক্ষা করুন; সতর্ক লক্ষণ দেখলে হাসপাতালে যান।</p><ul><li>জ্বর হলে প্যারাসিটামল ছাড়া অন্য ব্যথার ওষুধ ডাক্তারের পরামর্শ ছাড়া নয়; প্রচুর পানি/স্যালাইন খান, ডেঙ্গু পরীক্ষা করুন।</li><li>সতর্ক লক্ষণ: পেটে তীব্র ব্যথা, বারবার বমি, রক্তপাত, শ্বাসকষ্ট — সঙ্গে সঙ্গে হাসপাতালে যান।</li><li>প্রতিরোধ: জমা পানি ফেলুন, মশারি ব্যবহার করুন। করোনা: কাশি-জ্বরে মাস্ক, হাত ধোয়া, প্রয়োজনে পরীক্ষা।</li></ul><div class="row"><div><label>নাম *</label><input id="dengueName" type="text"></div><div><label>মোবাইল *</label><input id="denguePhone" type="tel"></div><div><label>বিষয় *</label><select id="dengueType"><option>ডেঙ্গু সতর্কতা</option><option>করোনা সতর্কতা</option><option>জ্বর হলে কী করব</option></select></div><div><label>বিস্তারিত</label><textarea id="dengueDetail" rows="2"></textarea></div></div><p><button onclick="svcSubmit('dengue')">পরামর্শ চান</button></p>
+<p class="muted">🚨 জরুরি অবস্থায় এখানে অপেক্ষা না করে হাসপাতালে যান / ৯৯৯-এ কল করুন। অনলাইন সেবা জরুরি চিকিৎসার বিকল্প নয়।</p><div id="svcList-dengue"></div></div></section>
+<section id="svc-livedisc"><h2>🎙️ ডাক্তারের লাইভ স্বাস্থ্য আলোচনা</h2><div class="card">
+<p>যাচাইকৃত ডাক্তারের লাইভ আলোচনা — বিষয়, তারিখ ও Jitsi রুম। প্রশ্ন আগেই পাঠাতে পারেন।</p><p class="muted">প্রতিটি আলোচনার সঙ্গে Jitsi রুম কোড তৈরি হবে — সময়মতো যোগ দিন।</p><div class="row"><div><label>আলোচনার বিষয় *</label><input id="livediscTopic" type="text"></div><div><label>ডাক্তারের নাম</label><input id="livediscDoctor" type="text"></div><div><label>তারিখ</label><input id="livediscDate" type="date"></div><div><label>সময়</label><input id="livediscTime" type="time"></div><div><label>নাম *</label><input id="livediscName" type="text"></div><div><label>আপনার প্রশ্ন</label><textarea id="livediscQuestion" rows="2"></textarea></div></div><p><button onclick="svcSubmit('livedisc')">আলোচনা সাজান</button></p>
+<p class="muted">অংশগ্রহণ ফ্রি (ডাক্তার চাইলে ফি রাখতে পারেন, আগেই জানানো হবে)।</p><div id="svcList-livedisc"></div></div></section>
+<section id="svc-pregnancy"><h2>🤰 গর্ভবতী চেকআপ ট্র্যাকার</h2><div class="card">
+<p>শেষ মাসিকের তারিখ (LMP) দিলে সপ্তাহ ও সম্ভাব্য প্রসবের তারিখ হিসাব হবে; চেকআপ লগ রাখুন। হিসাব আনুমানিক — ডাক্তারের পরামর্শই চূড়ান্ত।</p><div id="pregResult"></div><div class="row"><div><label>নাম *</label><input id="pregnancyName" type="text"></div><div><label>শেষ মাসিকের প্রথম তারিখ (LMP) *</label><input id="pregnancyLmp" type="date"></div><div><label>তারিখ</label><input id="pregnancyDate" type="date"></div><div><label>চেকআপ নোট</label><textarea id="pregnancyNote" rows="2"></textarea></div></div><p><button onclick="svcSubmit('pregnancy')">ট্র্যাক করুন</button></p>
+<p class="muted">🚨 জরুরি অবস্থায় এখানে অপেক্ষা না করে হাসপাতালে যান / ৯৯৯-এ কল করুন। অনলাইন সেবা জরুরি চিকিৎসার বিকল্প নয়।</p><div id="svcList-pregnancy"></div></div></section>
+<section id="svc-childgrowth"><h2>👶 শিশুর বৃদ্ধি চার্ট</h2><div class="card">
+<p>শিশুর বয়স অনুযায়ী ওজন/উচ্চতা লগ ও গ্রাফ। উদ্বেগ থাকলে শিশু বিশেষজ্ঞ দেখান।</p><div id="growthChart"></div><div class="row"><div><label>শিশুর নাম *</label><input id="childgrowthChild" type="text"></div><div><label>বয়স (মাস) *</label><input id="childgrowthAge" type="number"></div><div><label>ওজন (কেজি) *</label><input id="childgrowthWeight" type="number"></div><div><label>উচ্চতা (সেমি)</label><input id="childgrowthHeight" type="number"></div><div><label>তারিখ</label><input id="childgrowthDate" type="date"></div></div><p><button onclick="svcSubmit('childgrowth')">রেকর্ড যোগ করুন</button></p>
+<p class="muted">ফ্রি টুল; এটি রোগ নির্ণয় নয়।</p><div id="svcList-childgrowth"></div></div></section>
+<section id="svc-period"><h2>🌸 পিরিয়ড ট্র্যাকার</h2><div class="card">
+<p>শেষ পিরিয়ডের তারিখ ও চক্র দিলে পরের তারিখের আনুমানিক হিসাব। 🔒 তথ্য শুধু এই ডিভাইসে (local) থাকে, সার্ভারে যায় না।</p><div id="periodResult"></div><div class="row"><div><label>শেষ পিরিয়ড শুরুর তারিখ *</label><input id="periodLast" type="date"></div><div><label>চক্রের দৈর্ঘ্য (দিন)</label><input id="periodCycle" type="number"></div><div><label>পিরিয়ডের স্থায়িত্ব (দিন)</label><input id="periodDuration" type="number"></div></div><p><button onclick="svcSubmit('period')">হিসাব করুন</button></p>
+<p class="muted">ফ্রি ও সম্পূর্ণ ব্যক্তিগত (local only)।</p><div id="svcList-period"></div></div></section>
+<section id="svc-smoking"><h2>🚭 ধূমপান ছাড়া</h2><div class="card">
+<p>ছাড়ার তারিখ ঠিক করুন, কতদিন হলো ও কত টাকা বাঁচল দেখুন, প্রয়োজনে পরামর্শ নিন।</p><div id="smokeResult"></div><div class="row"><div><label>নাম *</label><input id="smokingName" type="text"></div><div><label>মোবাইল *</label><input id="smokingPhone" type="tel"></div><div><label>ছাড়ার তারিখ *</label><input id="smokingQuit" type="date"></div><div><label>দিনে কয়টি সিগারেট</label><input id="smokingPerDay" type="number"></div><div><label>প্রতি সিগারেটের দাম (টাকা)</label><input id="smokingPrice" type="number"></div><div><label>বিস্তারিত</label><textarea id="smokingDetail" rows="2"></textarea></div></div><p><button onclick="svcSubmit('smoking')">শুরু করুন</button></p>
+<p class="muted">পেমেন্ট: বিকাশ/নগদ 01890841967-এ আগাম (escrow); সেবাদাতা ৮৫%, প্ল্যাটফর্ম কমিশন ১৫%। দাম নিশ্চিত না করে পেমেন্ট করবেন না।</p><div id="svcList-smoking"></div></div></section>
+<section id="svc-exercise"><h2>🧘 ব্যায়াম/যোগ ক্লাস</h2><div class="card">
+<p>অনলাইন ব্যায়াম ও যোগ ক্লাসের বুকিং ও সাপ্তাহিক পরিকল্পনা। হৃদরোগ/গর্ভাবস্থায় ডাক্তারের অনুমতি নিন।</p><div class="row"><div><label>নাম *</label><input id="exerciseName" type="text"></div><div><label>মোবাইল *</label><input id="exercisePhone" type="tel"></div><div><label>ক্লাস *</label><select id="exerciseType"><option>যোগব্যায়াম</option><option>হালকা ব্যায়াম</option><option>ওজন কমানোর ব্যায়াম</option><option>বয়স্কদের ব্যায়াম</option></select></div><div><label>তারিখ</label><input id="exerciseDate" type="date"></div><div><label>সময়</label><input id="exerciseTime" type="time"></div><div><label>বিস্তারিত</label><textarea id="exerciseDetail" rows="2"></textarea></div></div><p><button onclick="svcSubmit('exercise')">ক্লাস বুক করুন</button></p>
+<p class="muted">পেমেন্ট: বিকাশ/নগদ 01890841967-এ আগাম (escrow); সেবাদাতা ৮৫%, প্ল্যাটফর্ম কমিশন ১৫%। দাম নিশ্চিত না করে পেমেন্ট করবেন না।</p><div id="svcList-exercise"></div></div></section>
+<section id="svc-firstaid"><h2>⛑️ প্রাথমিক চিকিৎসা গাইড</h2><div class="card">
+<p>পোড়া, কাটা, গলায় কিছু আটকানো, অজ্ঞান — প্রাথমিক করণীয়। এটি জরুরি চিকিৎসার বিকল্প নয়।</p><ul><li><strong>পোড়া:</strong> ঠান্ডা পানি ঢালুন ১০-২০ মিনিট, ফোসকা ফাটাবেন না, পরিষ্কার কাপড়ে ঢেকে হাসপাতালে যান।</li><li><strong>কাটা/রক্তপাত:</strong> পরিষ্কার কাপড় চেপে ধরুন, অঙ্গ উঁচু রাখুন, রক্ত না থামলে হাসপাতালে যান।</li><li><strong>গলায় আটকানো:</strong> কাশতে উৎসাহ দিন; শ্বাস বন্ধ হলে পিঠে চাপড়/হেইমলিখ ও ৯৯৯।</li><li><strong>অজ্ঞান:</strong> পাশ ফিরিয়ে শোয়ান, শ্বাস দেখুন, ৯৯৯-এ কল করুন। সাপে কামড়ে বাঁধন/কাটা নয় — দ্রুত হাসপাতালে যান।</li></ul><div class="row"><div><label>নাম *</label><input id="firstaidName" type="text"></div><div><label>মোবাইল *</label><input id="firstaidPhone" type="tel"></div><div><label>বিষয় *</label><select id="firstaidType"><option>পোড়া</option><option>কাটা/রক্তপাত</option><option>গলায় আটকানো</option><option>অজ্ঞান হয়ে যাওয়া</option><option>সাপে কামড়</option><option>বিদ্যুৎস্পৃষ্ট</option></select></div><div><label>বিস্তারিত</label><textarea id="firstaidDetail" rows="2"></textarea></div></div><p><button onclick="svcSubmit('firstaid')">গাইড/পরামর্শ চান</button></p>
+<p class="muted">🚨 জরুরি অবস্থায় এখানে অপেক্ষা না করে হাসপাতালে যান / ৯৯৯-এ কল করুন। অনলাইন সেবা জরুরি চিকিৎসার বিকল্প নয়।</p><div id="svcList-firstaid"></div></div></section>
+<section id="svc-medinfo"><h2>💊 ওষুধের সাধারণ তথ্য</h2><div class="card">
+<p>সাধারণ ওষুধের ব্যবহার ও সতর্কতা খুঁজুন। এটি প্রেসক্রিপশন নয় — ডাক্তারের পরামর্শ ছাড়া ওষুধ শুরু/বন্ধ করবেন না।</p><div class="search"><input id="medQuery" placeholder="যেমন: Napa, Paracetamol, ORS, Omeprazole"><button onclick="searchMedInfo()">খুঁজুন</button></div><div id="medInfoResult"></div><div class="row"><div><label>ওষুধের নাম লিখুন *</label><input id="medinfoQuery" type="text"></div></div><p><button onclick="svcSubmit('medinfo')">খুঁজুন</button></p>
+<p class="muted">ফ্রি তথ্য; ডোজ ডাক্তার নির্ধারণ করবেন।</p><div id="svcList-medinfo"></div></div></section>
+<section id="svc-icu"><h2>🛏️ হাসপাতাল সিট/ICU তথ্য</h2><div class="card">
+<p>হাসপাতালের সিট/ICU খালি তথ্য — হাসপাতাল নিজে আপডেট দেবে। তথ্য বদলাতে পারে, যাওয়ার আগে ফোনে নিশ্চিত করুন।</p><p class="muted">নিচের তথ্য হাসপাতালের দেওয়া সর্বশেষ আপডেট; যাওয়ার আগে অবশ্যই ফোনে নিশ্চিত করুন।</p><div class="row"><div><label>হাসপাতালের নাম *</label><input id="icuName" type="text"></div><div><label>জেলা *</label><input id="icuDistrict" type="text"></div><div><label>খালি সাধারণ সিট</label><input id="icuSeats" type="number"></div><div><label>খালি ICU সিট</label><input id="icuIcu" type="number"></div><div><label>মোবাইল *</label><input id="icuPhone" type="tel"></div><div><label>আপডেটদাতার নাম/পদ</label><input id="icuBy" type="text"></div></div><p><button onclick="svcSubmit('icu')">তথ্য আপডেট করুন</button></p>
+<p class="muted">🚨 জরুরি অবস্থায় এখানে অপেক্ষা না করে হাসপাতালে যান / ৯৯৯-এ কল করুন। অনলাইন সেবা জরুরি চিকিৎসার বিকল্প নয়।</p><div id="svcList-icu"></div></div></section>
+<section id="svc-expat"><h2>🌍 প্রবাসী রোগী</h2><div class="card">
+<p>বিদেশ থেকে বাংলাদেশি ডাক্তারের পরামর্শ — আপনার দেশের সময় অনুযায়ী অ্যাপয়েন্টমেন্ট।</p><p><button class="ghost" onclick="convertTz()">🕐 ঢাকার এখনকার সময় আমার টাইমজোনে দেখুন</button></p><div id="tzResult"></div><div class="row"><div><label>নাম *</label><input id="expatName" type="text"></div><div><label>মোবাইল *</label><input id="expatPhone" type="tel"></div><div><label>কোন দেশ থেকে *</label><input id="expatCountry" type="text"></div><div><label>টাইমজোন</label><select id="expatTz"><option>Asia/Dhaka</option><option>Asia/Riyadh</option><option>Asia/Dubai</option><option>Asia/Kuala_Lumpur</option><option>Europe/London</option><option>America/New_York</option><option>Australia/Sydney</option></select></div><div><label>তারিখ</label><input id="expatDate" type="date"></div><div><label>সময়</label><input id="expatTime" type="time"></div><div><label>বিস্তারিত</label><textarea id="expatDetail" rows="2"></textarea></div></div><p><button onclick="svcSubmit('expat')">বুক করুন</button></p>
+<p class="muted">পেমেন্ট: বিকাশ/নগদ 01890841967-এ আগাম (escrow); সেবাদাতা ৮৫%, প্ল্যাটফর্ম কমিশন ১৫%। দাম নিশ্চিত না করে পেমেন্ট করবেন না।</p><div id="svcList-expat"></div></div></section>
+<section id="svc-womendoc"><h2>👩‍⚕️ মহিলা ডাক্তার ব্যাচ</h2><div class="card">
+<p>শুধু যাচাইকৃত মহিলা ডাক্তারের কাছে পরামর্শের অনুরোধ — গাইনি ও সাধারণ সমস্যায়।</p><div class="row"><div><label>নাম *</label><input id="womendocName" type="text"></div><div><label>মোবাইল *</label><input id="womendocPhone" type="tel"></div><div><label>বিষয় *</label><select id="womendocType"><option>গাইনি সমস্যা</option><option>গর্ভাবস্থা</option><option>সাধারণ অসুখ</option><option>মানসিক স্বাস্থ্য</option><option>অন্যান্য</option></select></div><div><label>তারিখ</label><input id="womendocDate" type="date"></div><div><label>সময়</label><input id="womendocTime" type="time"></div><div><label>বিস্তারিত</label><textarea id="womendocDetail" rows="2"></textarea></div></div><p><button onclick="svcSubmit('womendoc')">অনুরোধ পাঠান</button></p>
+<p class="muted">পেমেন্ট: বিকাশ/নগদ 01890841967-এ আগাম (escrow); সেবাদাতা ৮৫%, প্ল্যাটফর্ম কমিশন ১৫%। দাম নিশ্চিত না করে পেমেন্ট করবেন না।</p><div id="svcList-womendoc"></div></div></section>
+<section id="svc-supportgroup"><h2>🎗️ ক্যান্সার/কিডনি সাপোর্ট গ্রুপ</h2><div class="card">
+<p>একই রোগে আক্রান্তদের পারস্পরিক সহায়তা ও ডাক্তারের গাইডেন্স সেশন।</p><div class="row"><div><label>নাম *</label><input id="supportgroupName" type="text"></div><div><label>মোবাইল *</label><input id="supportgroupPhone" type="tel"></div><div><label>গ্রুপ *</label><select id="supportgroupType"><option>ক্যান্সার সাপোর্ট</option><option>কিডনি/ডায়ালাইসিস সাপোর্ট</option><option>ডায়াবেটিস সাপোর্ট</option><option>অন্যান্য</option></select></div><div><label>বিস্তারিত</label><textarea id="supportgroupDetail" rows="2"></textarea></div></div><p><button onclick="svcSubmit('supportgroup')">যোগ দিন</button></p>
+<p class="muted">পেমেন্ট: বিকাশ/নগদ 01890841967-এ আগাম (escrow); সেবাদাতা ৮৫%, প্ল্যাটফর্ম কমিশন ১৫%। দাম নিশ্চিত না করে পেমেন্ট করবেন না।</p><div id="svcList-supportgroup"></div></div></section>
+<section id="svc-disability"><h2>♿ প্রতিবন্ধী সেবা তথ্য</h2><div class="card">
+<p>প্রতিবন্ধী ব্যক্তিদের সেবা, সহায়ক যন্ত্র, থেরাপি ও সরকারি সুযোগের তথ্য।</p><p class="muted">সরকারি সুযোগ ও সেবার তথ্য যাচাই করে দেওয়া হবে; ভুয়া প্রতিশ্রুতি দেওয়া হয় না।</p><div class="row"><div><label>নাম *</label><input id="disabilityName" type="text"></div><div><label>মোবাইল *</label><input id="disabilityPhone" type="tel"></div><div><label>কী জানতে চান *</label><select id="disabilityType"><option>থেরাপি সেবা</option><option>সহায়ক যন্ত্র (হুইলচেয়ার ইত্যাদি)</option><option>সরকারি ভাতা/সুবিধা</option><option>বিশেষ শিক্ষা</option><option>অন্যান্য</option></select></div><div><label>বিস্তারিত</label><textarea id="disabilityDetail" rows="2"></textarea></div></div><p><button onclick="svcSubmit('disability')">তথ্য চান</button></p>
+<p class="muted">তথ্য সেবা ফ্রি।</p><div id="svcList-disability"></div></div></section>
+<section id="svc-speech"><h2>🗣️ শ্রবণ/কথা থেরাপি</h2><div class="card">
+<p>শ্রবণ পরীক্ষা, হিয়ারিং এইড পরামর্শ ও স্পিচ থেরাপি সেশন।</p><div class="row"><div><label>নাম *</label><input id="speechName" type="text"></div><div><label>মোবাইল *</label><input id="speechPhone" type="tel"></div><div><label>সেবা *</label><select id="speechType"><option>শ্রবণ পরীক্ষা</option><option>হিয়ারিং এইড পরামর্শ</option><option>স্পিচ থেরাপি (শিশু)</option><option>স্পিচ থেরাপি (বড়)</option></select></div><div><label>তারিখ</label><input id="speechDate" type="date"></div><div><label>সময়</label><input id="speechTime" type="time"></div><div><label>বিস্তারিত</label><textarea id="speechDetail" rows="2"></textarea></div></div><p><button onclick="svcSubmit('speech')">বুক করুন</button></p>
+<p class="muted">পেমেন্ট: বিকাশ/নগদ 01890841967-এ আগাম (escrow); সেবাদাতা ৮৫%, প্ল্যাটফর্ম কমিশন ১৫%। দাম নিশ্চিত না করে পেমেন্ট করবেন না।</p><div id="svcList-speech"></div></div></section>
+<section id="svc-nutritionist"><h2>🍎 পুষ্টিবিদ</h2><div class="card">
+<p>যাচাইকৃত পুষ্টিবিদের ডায়েট চার্ট ও ফলো-আপ।</p><div class="row"><div><label>নাম *</label><input id="nutritionistName" type="text"></div><div><label>মোবাইল *</label><input id="nutritionistPhone" type="tel"></div><div><label>লক্ষ্য *</label><select id="nutritionistType"><option>ওজন কমানো</option><option>ওজন বাড়ানো</option><option>ডায়াবেটিস ডায়েট</option><option>কিডনি ডায়েট</option><option>শিশুর পুষ্টি</option><option>গর্ভাবস্থার ডায়েট</option></select></div><div><label>তারিখ</label><input id="nutritionistDate" type="date"></div><div><label>সময়</label><input id="nutritionistTime" type="time"></div><div><label>বিস্তারিত</label><textarea id="nutritionistDetail" rows="2"></textarea></div></div><p><button onclick="svcSubmit('nutritionist')">বুক করুন</button></p>
+<p class="muted">পেমেন্ট: বিকাশ/নগদ 01890841967-এ আগাম (escrow); সেবাদাতা ৮৫%, প্ল্যাটফর্ম কমিশন ১৫%। দাম নিশ্চিত না করে পেমেন্ট করবেন না।</p><div id="svcList-nutritionist"></div></div></section>
+<section id="svc-homeo"><h2>🌿 হোমিওপ্যাথি/আয়ুর্বেদ বিভাগ</h2><div class="card">
+<p>নিবন্ধিত হোমিওপ্যাথি/আয়ুর্বেদ চিকিৎসকের পরামর্শ। যাচাই: নিবন্ধন নম্বর ও সার্টিফিকেট ছাড়া প্রোফাইল প্রকাশ হয় না; জরুরি/গুরুতর রোগে মূলধারার চিকিৎসা নিন।</p><div class="row"><div><label>নাম *</label><input id="homeoName" type="text"></div><div><label>মোবাইল *</label><input id="homeoPhone" type="tel"></div><div><label>বিভাগ *</label><select id="homeoType"><option>হোমিওপ্যাথি</option><option>আয়ুর্বেদ</option></select></div><div><label>সমস্যা *</label><input id="homeoProblem" type="text"></div><div><label>তারিখ</label><input id="homeoDate" type="date"></div><div><label>সময়</label><input id="homeoTime" type="time"></div><div><label>বিস্তারিত</label><textarea id="homeoDetail" rows="2"></textarea></div></div><p><button onclick="svcSubmit('homeo')">বুক করুন</button></p>
+<p class="muted">পেমেন্ট: বিকাশ/নগদ 01890841967-এ আগাম (escrow); সেবাদাতা ৮৫%, প্ল্যাটফর্ম কমিশন ১৫%। দাম নিশ্চিত না করে পেমেন্ট করবেন না। 🚨 জরুরি অবস্থায় এখানে অপেক্ষা না করে হাসপাতালে যান / ৯৯৯-এ কল করুন। অনলাইন সেবা জরুরি চিকিৎসার বিকল্প নয়।</p><div id="svcList-homeo"></div></div></section>
+<section id="svc-vet"><h2>🐾 পশু চিকিৎসক</h2><div class="card">
+<p>গরু, ছাগল, হাঁস-মুরগি, বিড়াল-কুকুরের জন্য ভেটেরিনারি পরামর্শ।</p><div class="row"><div><label>নাম *</label><input id="vetName" type="text"></div><div><label>মোবাইল *</label><input id="vetPhone" type="tel"></div><div><label>প্রাণী *</label><select id="vetType"><option>গরু</option><option>ছাগল</option><option>হাঁস-মুরগি</option><option>বিড়াল</option><option>কুকুর</option><option>অন্যান্য</option></select></div><div><label>সমস্যা *</label><textarea id="vetProblem" rows="2"></textarea></div><div><label>তারিখ</label><input id="vetDate" type="date"></div><div><label>সময়</label><input id="vetTime" type="time"></div><div><label>ঠিকানা</label><textarea id="vetAddress" rows="2"></textarea></div></div><p><button onclick="svcSubmit('vet')">বুক করুন</button></p>
+<p class="muted">পেমেন্ট: বিকাশ/নগদ 01890841967-এ আগাম (escrow); সেবাদাতা ৮৫%, প্ল্যাটফর্ম কমিশন ১৫%। দাম নিশ্চিত না করে পেমেন্ট করবেন না।</p><div id="svcList-vet"></div></div></section>
+<section id="svc-camp"><h2>🏕️ স্বাস্থ্য ক্যাম্প ঘোষণা</h2><div class="card">
+<p>বিনামূল্যে/স্বল্পমূল্যে স্বাস্থ্য ক্যাম্পের ঘোষণা দিন বা ক্যাম্পে নাম লেখান।</p><div class="row"><div><label>ক্যাম্পের নাম/বিষয় *</label><input id="campTitle" type="text"></div><div><label>স্থান *</label><input id="campPlace" type="text"></div><div><label>তারিখ</label><input id="campDate" type="date"></div><div><label>সময়</label><input id="campTime" type="time"></div><div><label>মোবাইল *</label><input id="campPhone" type="tel"></div><div><label>বিস্তারিত</label><textarea id="campDetail" rows="2"></textarea></div></div><p><button onclick="svcSubmit('camp')">ঘোষণা জমা দিন</button></p>
+<p class="muted">ক্যাম্পের তথ্য অ্যাডমিন যাচাইয়ের পর প্রকাশ হবে।</p><div id="svcList-camp"></div></div></section>
+<section id="svc-familyguide"><h2>👨‍👩‍👧 রোগীর পরিবার গাইড</h2><div class="card">
+<p>বাসায় রোগীর যত্ন, ওষুধের রুটিন, ডাক্তারের কাছে কী জিজ্ঞেস করবেন — পরিবারের জন্য গাইড ও পরামর্শ।</p><ul><li>ওষুধের তালিকা ও সময় লিখে রাখুন; রিপোর্ট এক ফাইলে গুছিয়ে রাখুন।</li><li>ডাক্তারকে জিজ্ঞেস করুন: রোগটা কী, ওষুধ কতদিন, কখন আবার আসব, সতর্ক লক্ষণ কী।</li></ul><div class="row"><div><label>নাম *</label><input id="familyguideName" type="text"></div><div><label>মোবাইল *</label><input id="familyguidePhone" type="tel"></div><div><label>বিষয় *</label><select id="familyguideType"><option>বাসায় রোগীর যত্ন</option><option>ওষুধের রুটিন সাজানো</option><option>হাসপাতালে ভর্তির প্রস্তুতি</option><option>ডাক্তারকে প্রশ্নের তালিকা</option><option>অন্যান্য</option></select></div><div><label>বিস্তারিত</label><textarea id="familyguideDetail" rows="2"></textarea></div></div><p><button onclick="svcSubmit('familyguide')">গাইড চান</button></p>
+<p class="muted">তথ্য সেবা ফ্রি; প্রয়োজনে ডাক্তার পরামর্শে কমিশন প্রযোজ্য।</p><div id="svcList-familyguide"></div></div></section>
+<section id="svc-reportvault"><h2>🗂️ মেডিকেল রিপোর্ট সংরক্ষণ</h2><div class="card">
+<p>রিপোর্ট/প্রেসক্রিপশনের ছবি/PDF সংরক্ষণ করুন। 🔒 ডেমোতে শুধু এই ডিভাইসে থাকে; লাইভে private storage লাগবে।</p><div class="row"><div><label>রিপোর্টের নাম *</label><input id="reportvaultTitle" type="text"></div><div><label>তারিখ</label><input id="reportvaultDate" type="date"></div><div><label>রিপোর্ট ফাইল (ছবি/PDF) * (ছবি/PDF, সর্বোচ্চ ২ MB)</label><input id="reportvaultFile" type="file" accept="image/*,.pdf" onchange="previewSvcFile('reportvault',this)"><div class="docpreview" id="prev-reportvault"></div></div><div><label>বিস্তারিত</label><textarea id="reportvaultDetail" rows="2"></textarea></div></div><p><button onclick="svcSubmit('reportvault')">সংরক্ষণ করুন</button></p>
+<p class="muted">ফ্রি; নিজের তথ্য নিজের কাছে।</p><div id="svcList-reportvault"></div></div></section>
+<section id="svc-docincome"><h2>📊 ডাক্তার আয় রিপোর্ট ও র‍্যাংকিং</h2><div class="card">
+<p>যাচাইকৃত ডাক্তারদের আয় (৮৫%) ও র‍্যাংকিং — আসল অ্যাপয়েন্টমেন্ট/রিভিউ তথ্য থেকে। তথ্য না থাকলে খালি দেখাবে, ভুয়া সংখ্যা নয়।</p><div id="docIncomeBox"></div>
+<p class="muted">শুধু যাচাই সম্পন্ন ডাক্তারই র‍্যাংকিংয়ে আসেন।</p><div id="svcList-docincome"></div></div></section>
+
+<section id="fees"><h2>ফি ও পেমেন্ট</h2><div class="card">
+<p>পরামর্শ ফি ডাক্তার নির্ধারণ করেন। ফি-র <strong>৮৫% ডাক্তার</strong> পান, প্ল্যাটফর্ম কমিশন <strong>১৫%</strong>।</p>
+<p>রোগী আগাম ফি দেবেন <strong>বিকাশ/নগদ: 01890841967</strong> নম্বরে। টাকা প্ল্যাটফর্মে জমা (escrow) থাকবে — পরামর্শ সম্পন্ন হলে ডাক্তারকে দেওয়া হবে; ডাক্তার পরামর্শ না দিলে যাচাই সাপেক্ষে ফেরত।</p>
+<label>ফি হিসাব (টাকা)</label><input id="feeCalc" type="number" oninput="calcFee()" placeholder="৫০০">
+<div id="feeResult" class="muted"></div>
+</div></section>
+
+<section><h2>🎁 রেফারেল অফার</h2><div class="card">
+<p>বন্ধুকে আমন্ত্রণ জানান — বন্ধু প্রথম পরামর্শ নিলে <strong>দুজনেই ১টা ফ্রি পরামর্শ</strong> পাবেন (অ্যাডমিন যাচাই সাপেক্ষে)।</p>
+<p>আপনার রেফারেল কোড: <strong id="refCode"></strong>
+<button class="ghost" onclick="copyRef()">কোড কপি</button>
+<button class="ghost" onclick="shareRef()">শেয়ার করুন</button></p>
+</div></section>
+
+<section><h2>📣 ফিড / পোস্ট</h2><div class="card">
+<label>স্বাস্থ্য টিপস বা ঘোষণা লিখুন</label><textarea id="postText" rows="2"></textarea>
+<p><button onclick="addPost()">পোস্ট করুন</button></p>
+<div id="postList"></div>
+</div></section>
+
+<section><h2>⭐ রেটিং ও রিভিউ</h2><div class="card">
+<label>ডাক্তারের নাম</label><input id="rDoctor">
+<div class="stars" id="stars"></div>
+<label>মন্তব্য</label><textarea id="rText" rows="2"></textarea>
+<p><button onclick="addReview()">রিভিউ দিন</button></p>
+<div id="reviewList"></div>
+</div></section>
+
+<section><h2>📩 অভিযোগ বাক্স</h2><div class="card">
+<label>অভিযোগের ধরন</label><select id="cType"><option>ডাক্তার সম্পর্কে</option><option>পেমেন্ট</option><option>ভিডিও কল</option><option>অন্যান্য</option></select>
+<label>বিস্তারিত</label><textarea id="cText" rows="3"></textarea>
+<p><button onclick="addComplaint()">অভিযোগ পাঠান</button></p>
+<div id="complaintList"></div>
+</div></section>
+
+<section id="faq"><h2>সাধারণ জিজ্ঞাসা</h2>
+<details><summary>অনলাইন পরামর্শ কি জরুরি চিকিৎসার বিকল্প?</summary><p>না। জরুরি অবস্থায় সরাসরি হাসপাতালে যান বা ৯৯৯-এ কল করুন।</p></details>
+<details><summary>ডাক্তার আসল কিনা কীভাবে বুঝব?</summary><p>নিবন্ধনে BMDC নম্বর, MBBS সার্টিফিকেট, NID ও ছবি বাধ্যতামূলক। অ্যাডমিন BMDC রেজিস্টারে নম্বর মিলিয়ে সব নথি যাচাই করার পরই “✅ যাচাই সম্পন্ন” ব্যাজ ও BMDC নম্বরসহ প্রোফাইল প্রকাশ হয়। যাচাই হয়নি এমন ডাক্তার তালিকায় আসেন না, অ্যাপয়েন্টমেন্টও নিতে পারেন না।</p></details>
+<details><summary>ফি কীভাবে দেব?</summary><p>বিকাশ/নগদ 01890841967 নম্বরে আগাম ফি দিন; টাকা escrow-তে জমা থাকবে, পরামর্শ শেষে ডাক্তার ৮৫% পাবেন।</p></details>
+<details><summary>ডাক্তার পরামর্শ না দিলে?</summary><p>যাচাই সাপেক্ষে ফি ফেরত দেওয়া হবে। অভিযোগ বাক্সে জানান।</p></details>
+<details><summary>প্রেসক্রিপশন পাব কি?</summary><p>হ্যাঁ, ডাক্তার প্রেসক্রিপশন প্যাড থেকে লিখে দেবেন, প্রিন্ট/PDF করা যাবে।</p></details>
+</section>
+
+<section><h2>যোগাযোগ ও সাপোর্ট</h2><div class="card">
+<p>📞 ফোন/বিকাশ/নগদ: <strong>01890841967</strong></p>
+<p>✉️ ইমেইল: <strong>didaralam258036789@gmail.com</strong></p>
+</div></section>
+</main>
+<footer>
+<p><strong>🩺 অনলাইন ডাক্তার বাংলাদেশ</strong> — অনলাইন পরামর্শ জরুরি চিকিৎসার বিকল্প নয়। জরুরি হলে হাসপাতালে যান / ৯৯৯।</p>
+<p class="muted">সাপোর্ট: 01890841967 • didaralam258036789@gmail.com</p>
+</footer>
+<div id="rxPrint"></div>
+<div class="toast" id="toast"></div>
+<script>
+var SPECS=[["🫀","হৃদরোগ (Cardiology)"],["🧠","নিউরোলজি"],["👶","শিশু রোগ"],["🤰","গাইনি ও প্রসূতি"],["🦴","অর্থোপেডিক"],["👁️","চোখ"],["🦷","দাঁত"],["🩺","মেডিসিন"],["🧴","চর্ম রোগ"],["🫁","বক্ষব্যাধি"],["🍬","ডায়াবেটিস ও হরমোন"],["🧘","মানসিক স্বাস্থ্য"],["👂","নাক-কান-গলা"],["🔪","সার্জারি"],["🧪","কিডনি (নেফ্রোলজি)"],["🎗️","ক্যান্সার (অনকোলজি)"]];
+var DIST=["ঢাকা","চট্টগ্রাম","খুলনা","রাজশাহী","সিলেট","বরিশাল","রংপুর","ময়মনসিংহ","কুমিল্লা","নারায়ণগঞ্জ","গাজীপুর","কক্সবাজার","অন্যান্য"];
+var TIPS=[["💧","পর্যাপ্ত পানি পান করুন","প্রতিদিন ৮-১০ গ্লাস পানি শরীর সতেজ রাখে।"],["🚶","প্রতিদিন হাঁটুন","৩০ মিনিট হাঁটা হৃদরোগের ঝুঁকি কমায়।"],["🥗","সুষম খাবার","শাকসবজি ও ফল বেশি, তেল-চিনি কম খান।"],["😴","পর্যাপ্ত ঘুম","প্রাপ্তবয়স্কদের ৭-৮ ঘণ্টা ঘুম দরকার।"],["🩸","রক্তচাপ মাপুন","নিয়মিত BP ও সুগার পরীক্ষা করুন।"],["🚭","ধূমপান ছাড়ুন","ধূমপান ক্যান্সার ও হৃদরোগের প্রধান কারণ।"]];
+function $(id){return document.getElementById(id)}
+function ls(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2600)}
+function toggleTheme(){var h=document.documentElement;h.dataset.theme=h.dataset.theme==="dark"?"":"dark";save("theme",h.dataset.theme)}
+if(ls("theme","")==="dark")document.documentElement.dataset.theme="dark";
+DIST.forEach(function(d){["qDist","dDist","pDist"].forEach(function(id){var o=document.createElement("option");o.textContent=d;$(id).appendChild(o)})});
+SPECS.forEach(function(s){var o=document.createElement("option");o.textContent=s[1];$("dSpec").appendChild(o);
+$("specGrid").innerHTML+='<div class="card"><div class="icon">'+s[0]+'</div><h3>'+s[1]+'</h3><button class="ghost" onclick="pickSpec(\''+s[1]+'\')">ডাক্তার খুঁজুন</button></div>'});
+TIPS.forEach(function(t){$("tipsGrid").innerHTML+='<div class="card"><div class="icon">'+t[0]+'</div><h3>'+t[1]+'</h3><p class="muted">'+t[2]+'</p></div>'});
+function pickSpec(s){$("qSpec").value=s;searchDoctors();document.getElementById("doctors").scrollIntoView({behavior:"smooth"})}
+var STATUS_LABEL={submitted:"📩 আবেদন জমা",reviewing:"🔎 যাচাই চলছে",verified:"✅ যাচাই সম্পন্ন",rejected:"❌ বাতিল"};
+function docStatus(d){return d.status||(d.verified?"verified":"submitted")}
+function isVerified(d){return docStatus(d)==="verified"&&d.verified===true}
+function verifiedDoctors(){return ls("doctors",[]).filter(isVerified)}
+function renderDoctors(list){
+ list=(list||[]).filter(isVerified);
+ if(!list.length){$("doctorGrid").innerHTML='<div class="card empty">এখনো কোনো <strong>যাচাইকৃত</strong> ডাক্তার নেই।<br>যাচাই সম্পন্ন না হওয়া পর্যন্ত কোনো ডাক্তারের প্রোফাইল এখানে দেখানো হয় না। আপনি ডাক্তার হলে নথিসহ ফ্রি আবেদন করুন।</div>';return}
+ $("doctorGrid").innerHTML=list.map(function(d){return '<div class="card">'+(d.docs&&d.docs.photo?'<img src="'+d.docs.photo.data+'" alt="" style="width:84px;height:84px;object-fit:cover;border-radius:50%">':'<div class="icon">👨‍⚕️</div>')+'<h3>'+esc(d.name)+'</h3><p>'+esc(d.spec)+'<br><span class="muted">'+esc(d.college||"")+(d.year?" ("+esc(d.year)+")":"")+'<br>'+esc(d.chamber||d.dist||"")+'<br>ফি ৳'+esc(d.fee)+'</span></p><span class="badge ok">✅ যাচাই সম্পন্ন</span> <span class="badge">BMDC: '+esc(d.bmdc)+'</span><p><button onclick="bookWith(\''+esc(d.name)+'\')">অ্যাপয়েন্টমেন্ট নিন</button></p></div>'}).join("");
+}
+function refreshDoctorUI(){renderDoctors(verifiedDoctors());renderAdmin();renderApptDoctors();renderDoctorStatus()}
+function renderApptDoctors(){var v=verifiedDoctors(),sel=$("aDoctor");
+ sel.innerHTML=v.length?v.map(function(d){return '<option value="'+esc(d.name)+'">'+esc(d.name)+' — '+esc(d.spec)+' (BMDC: '+esc(d.bmdc)+')</option>'}).join(""):'<option value="">কোনো যাচাইকৃত ডাক্তার নেই</option>';
+ sel.disabled=!v.length;
+ $("apptDoctorNote").textContent=v.length?"শুধু যাচাই সম্পন্ন ডাক্তারের কাছেই অ্যাপয়েন্টমেন্ট নেওয়া যায়।":"যাচাই সম্পন্ন ডাক্তার না থাকায় এখন অ্যাপয়েন্টমেন্ট নেওয়া যাচ্ছে না।"}
+function renderDoctorStatus(){var a=ls("doctors",[]),el=$("doctorStatus");if(!el)return;
+ el.innerHTML=a.length?'<h4>আবেদনের অবস্থা</h4>'+a.map(function(d){return '<div class="list-item">'+esc(d.name)+' — <span class="badge '+(isVerified(d)?"ok":docStatus(d)==="rejected"?"bad":"")+'">'+STATUS_LABEL[docStatus(d)]+'</span>'+(docStatus(d)==="rejected"&&d.rejectReason?'<br><span class="muted">কারণ: '+esc(d.rejectReason)+'</span>':"")+'</div>'}).join(""):""}
+function searchDoctors(){var q=$("qSpec").value.trim(),dist=$("qDist").value;
+ renderDoctors(verifiedDoctors().filter(function(d){return(!q||d.spec.indexOf(q)>-1||d.name.indexOf(q)>-1)&&(!dist||d.dist===dist)}))}
+function bookWith(name){$("aDoctor").value=name;document.getElementById("appointment").scrollIntoView({behavior:"smooth"})}
+var pendingDocs={};
+function previewDoc(kind,input){var f=input.files&&input.files[0],box=$("prev-"+kind);
+ if(!f){delete pendingDocs[kind];box.innerHTML="";return}
+ if(f.size>2*1024*1024){toast("ফাইল ২ MB-এর বেশি — ছোট ফাইল দিন");input.value="";delete pendingDocs[kind];box.innerHTML="";return}
+ var isPdf=f.type==="application/pdf"||/\.pdf$/i.test(f.name),isImg=/^image\//.test(f.type);
+ if(kind==="photo"&&!isImg){toast("ছবি হিসেবে শুধু image ফাইল দিন");input.value="";return}
+ if(!isPdf&&!isImg){toast("শুধু ছবি বা PDF ফাইল দেওয়া যাবে");input.value="";return}
+ var r=new FileReader();
+ r.onload=function(){pendingDocs[kind]={name:f.name,type:f.type,data:r.result};
+  box.innerHTML=(isPdf?'<iframe src="'+r.result+'"></iframe>':'<img src="'+r.result+'" alt="প্রিভিউ">')+'<p class="muted">✔ '+esc(f.name)+' ('+Math.round(f.size/1024)+' KB)</p>'};
+ r.readAsDataURL(f)}
+function validBmdc(v){return /^[A-Za-z]?-?\d{3,7}$/.test(v.replace(/\s/g,""))}
+function registerDoctor(){var d={name:$("dName").value.trim(),spec:$("dSpec").value,bmdc:$("dBmdc").value.trim().toUpperCase(),college:$("dCollege").value.trim(),year:$("dYear").value,chamber:$("dChamber").value.trim(),dist:$("dDist").value,fee:$("dFee").value,phone:$("dPhone").value.trim(),verified:false,status:"submitted",docs:{cert:pendingDocs.cert||null,nid:pendingDocs.nid||null,photo:pendingDocs.photo||null},checks:{bmdc:false,cert:false,nid:false,photo:false},appliedAt:new Date().toISOString()};
+ if(!d.name||!d.spec||!d.college||!d.year||!d.chamber||!d.phone){toast("নাম, বিভাগ, মেডিকেল কলেজ, পাসের বছর, চেম্বারের ঠিকানা ও মোবাইল আবশ্যক");return}
+ if(!validBmdc(d.bmdc)){toast("BMDC নম্বরের ফরম্যাট ঠিক নয় (যেমন: A-12345)");return}
+ var yr=parseInt(d.year,10);if(!(yr>=1950&&yr<=new Date().getFullYear())){toast("পাসের বছর ঠিকমতো দিন");return}
+ if(!d.docs.cert||!d.docs.nid||!d.docs.photo){toast("MBBS সার্টিফিকেট, NID ও সাম্প্রতিক ছবি — তিনটিই আপলোড আবশ্যক");return}
+ var a=ls("doctors",[]);
+ if(a.some(function(x){return String(x.bmdc).toUpperCase()===d.bmdc&&docStatus(x)!=="rejected"})){toast("এই BMDC নম্বরে আগেই আবেদন আছে");return}
+ try{a.push(d);save("doctors",a)}catch(e){toast("নথির ফাইল বড় হওয়ায় এই ডিভাইসে সংরক্ষণ হয়নি — ছোট ফাইল দিন");return}
+ pendingDocs={};["cert","nid","photo"].forEach(function(k){$("prev-"+k).innerHTML=""});
+ refreshDoctorUI();toast("আবেদন জমা হয়েছে — যাচাই সম্পন্ন হলে প্রোফাইল প্রকাশ হবে")}
+function docPreviewHtml(label,doc){if(!doc)return '<p class="muted">'+label+': ❌ আপলোড নেই</p>';
+ var isPdf=doc.type==="application/pdf"||/\.pdf$/i.test(doc.name||"");
+ return '<p><strong>'+label+':</strong> '+esc(doc.name||"")+'</p><div class="docpreview">'+(isPdf?'<iframe src="'+doc.data+'"></iframe>':'<img src="'+doc.data+'" alt="'+label+'">')+'</div>'}
+function renderAdmin(){var a=ls("doctors",[]),el=$("adminList");if(!el)return;
+ if(!a.length){el.innerHTML='<p class="muted">কোনো ডাক্তারের আবেদন নেই।</p>';return}
+ el.innerHTML=a.map(function(d,i){var st=docStatus(d),c=d.checks||{};
+  var checks=[["bmdc","BMDC নম্বর BMDC রেজিস্টারে মিলেছে"],["cert","MBBS সার্টিফিকেট ঠিক আছে"],["nid","NID-র তথ্য মিলেছে"],["photo","ছবি সার্টিফিকেট/NID-র সঙ্গে মিলেছে"]];
+  return '<div class="card" style="margin:12px 0"><h3>'+esc(d.name)+' <span class="badge '+(st==="verified"?"ok":st==="rejected"?"bad":"")+'">'+STATUS_LABEL[st]+'</span></h3>'
+  +'<p>'+esc(d.spec)+' • BMDC: <strong>'+esc(d.bmdc)+'</strong> <a href="https://www.bmdc.org.bd/" target="_blank" rel="noopener">(bmdc.org.bd-তে যাচাই করুন)</a><br><span class="muted">'+esc(d.college||"")+' ('+esc(d.year||"")+') • চেম্বার: '+esc(d.chamber||"")+'<br>'+esc(d.dist||"")+' • ফি ৳'+esc(d.fee)+' • '+esc(d.phone||"")+'</span></p>'
+  +docPreviewHtml("MBBS সার্টিফিকেট",d.docs&&d.docs.cert)+docPreviewHtml("NID",d.docs&&d.docs.nid)+docPreviewHtml("সাম্প্রতিক ছবি",d.docs&&d.docs.photo)
+  +(st==="rejected"&&d.rejectReason?'<p class="muted">বাতিলের কারণ: '+esc(d.rejectReason)+'</p>':"")
+  +'<div class="checklist"><strong>যাচাই চেকলিস্ট (সবগুলো আবশ্যক):</strong>'
+  +checks.map(function(x){return '<label><input type="checkbox" '+(c[x[0]]?"checked":"")+' onchange="toggleCheck('+i+',\''+x[0]+'\',this.checked)"> '+x[1]+'</label>'}).join("")+'</div>'
+  +'<label>বাতিলের কারণ (বাতিল করলে আবশ্যক)</label><input id="reject-'+i+'" value="'+esc(d.rejectReason||"")+'" placeholder="যেমন: BMDC নম্বর মেলেনি">'
+  +'<p>'+(st==="submitted"?'<button class="ghost" onclick="startReview('+i+')">🔎 যাচাই শুরু করুন</button> ':"")
+  +'<button id="approve-'+i+'" '+(checks.every(function(x){return c[x[0]]})&&st!=="verified"?"":"disabled")+' onclick="approveDoctor('+i+')">✅ অনুমোদন — যাচাই সম্পন্ন</button> '
+  +'<button class="danger" onclick="rejectDoctor('+i+')">❌ বাতিল করুন</button></p></div>'}).join("")}
+function toggleCheck(i,key,val){var a=ls("doctors",[]);a[i].checks=a[i].checks||{};a[i].checks[key]=val;
+ if(docStatus(a[i])==="submitted")a[i].status="reviewing";
+ save("doctors",a);renderAdmin();renderDoctorStatus()}
+function startReview(i){var a=ls("doctors",[]);a[i].status="reviewing";save("doctors",a);refreshDoctorUI();toast("যাচাই চলছে হিসেবে চিহ্নিত হয়েছে")}
+function approveDoctor(i){var a=ls("doctors",[]),c=a[i].checks||{};
+ if(!(a[i].docs&&a[i].docs.cert&&a[i].docs.nid&&a[i].docs.photo)){toast("সার্টিফিকেট, NID ও ছবি আপলোড ছাড়া অনুমোদন হবে না");return}
+ if(!(c.bmdc&&c.cert&&c.nid&&c.photo)){toast("চেকলিস্টের সবগুলোতে টিক না দিলে অনুমোদন হবে না");return}
+ a[i].status="verified";a[i].verified=true;a[i].verifiedAt=new Date().toISOString();a[i].rejectReason="";
+ save("doctors",a);refreshDoctorUI();toast("✅ যাচাই সম্পন্ন — প্রোফাইল প্রকাশ হয়েছে")}
+function rejectDoctor(i){var reason=($("reject-"+i).value||"").trim();
+ if(!reason){toast("বাতিলের কারণ লিখুন");return}
+ var a=ls("doctors",[]);a[i].status="rejected";a[i].verified=false;a[i].rejectReason=reason;
+ save("doctors",a);refreshDoctorUI();toast("আবেদন বাতিল হয়েছে")}
+function registerPatient(){var p={name:$("pName").value.trim(),age:$("pAge").value,gender:$("pGender").value,phone:$("pPhone").value.trim(),dist:$("pDist").value};
+ if(!p.name||!p.phone){toast("নাম ও মোবাইল আবশ্যক");return}
+ save("patient",p);$("patientInfo").textContent="নিবন্ধিত: "+p.name+" ("+p.dist+")";$("aName").value=p.name;$("aPhone").value=p.phone;toast("রোগী নিবন্ধন হয়েছে")}
+var selSlot="";
+["সকাল ৯টা","সকাল ১০টা","সকাল ১১টা","দুপুর ১২টা","বিকাল ৪টা","বিকাল ৫টা","সন্ধ্যা ৭টা","রাত ৮টা","রাত ৯টা"].forEach(function(s){
+ var b=document.createElement("button");b.className="slot";b.textContent=s;b.onclick=function(){selSlot=s;document.querySelectorAll(".slot").forEach(function(x){x.classList.remove("sel")});b.classList.add("sel")};$("slots").appendChild(b)});
+function renderAppts(){var a=ls("appointments",[]);
+ $("apptList").innerHTML=a.length?a.map(function(x,i){return '<div class="list-item">📅 '+esc(x.date)+' '+esc(x.slot)+' — '+esc(x.name)+' → '+esc(x.doctor)+'<br><span class="muted">'+esc(x.symptoms)+'</span> <span class="badge">'+esc(x.status)+'</span> <button class="ghost" onclick="delAppt('+i+')">বাতিল</button></div>'}).join(""):'<p class="muted">কোনো অ্যাপয়েন্টমেন্ট নেই।</p>'}
+function delAppt(i){var a=ls("appointments",[]);a.splice(i,1);save("appointments",a);renderAppts()}
+function bookAppointment(){var x={name:$("aName").value.trim(),doctor:$("aDoctor").value.trim(),date:$("aDate").value,slot:selSlot,phone:$("aPhone").value.trim(),symptoms:$("aSymptoms").value.trim(),status:"অপেক্ষমাণ — ফি বিকাশ/নগদ 01890841967"};
+ if(!x.name||!x.doctor||!x.date||!x.slot){toast("নাম, যাচাইকৃত ডাক্তার, তারিখ ও সময় আবশ্যক");return}
+ if(!verifiedDoctors().some(function(d){return d.name===x.doctor})){toast("শুধু যাচাই সম্পন্ন ডাক্তারের কাছেই অ্যাপয়েন্টমেন্ট নেওয়া যায়");return}
+ var a=ls("appointments",[]);a.push(x);save("appointments",a);renderAppts();
+ $("roomCode").value="doctor-"+Math.random().toString(36).slice(2,8);
+ toast("বুকিং হয়েছে — ফি পাঠালে নিশ্চিত হবে")}
+function genRoom(){$("roomCode").value="doctor-"+Math.random().toString(36).slice(2,8)}
+function joinVideo(){var r=$("roomCode").value.trim().replace(/[^a-zA-Z0-9-]/g,"");
+ if(!r){toast("রুম কোড দিন");return}
+ $("videoBox").innerHTML='<iframe allow="camera; microphone; fullscreen; display-capture" src="https://meet.jit.si/'+r+'"></iframe><p class="muted">রুম: '+r+' — ডাক্তারকে এই কোডটি জানান।</p>'}
+function makeRx(){var html='<div class="rx"><h3 style="color:#0b7a6e">🩺 অনলাইন ডাক্তার বাংলাদেশ</h3><p><strong>'+esc($("rxDoctor").value)+'</strong></p><hr><p>রোগী: '+esc($("rxPatient").value)+' &nbsp;|&nbsp; তারিখ: '+new Date().toLocaleDateString("bn-BD")+'</p><p><strong>রোগ নির্ণয়:</strong> '+esc($("rxDiag").value)+'</p><p><strong>Rx</strong></p><pre style="font-family:inherit">'+esc($("rxMeds").value)+'</pre><p><strong>পরামর্শ:</strong> '+esc($("rxAdvice").value)+'</p><hr><p style="font-size:13px">জরুরি অবস্থায় হাসপাতালে যান / ৯৯৯। অনলাইন পরামর্শ জরুরি চিকিৎসার বিকল্প নয়।</p></div>';
+ $("rxPreview").innerHTML=html;$("rxPrint").innerHTML=html}
+function renderHealth(){var a=ls("health",[]);
+ $("healthList").innerHTML=a.length?a.map(function(x){return '<div class="list-item">'+esc(x.date)+' — BP '+esc(x.bp||"-")+', সুগার '+esc(x.sugar||"-")+', ওজন '+esc(x.weight||"-")+' কেজি</div>'}).join(""):'<p class="muted">কোনো রেকর্ড নেই।</p>';
+ var w=a.filter(function(x){return x.weight}).map(function(x){return parseFloat(x.weight)});
+ if(w.length>1){var mx=Math.max.apply(null,w),mn=Math.min.apply(null,w),pts=w.map(function(v,i){return (i*280/(w.length-1))+","+(90-(v-mn)*70/((mx-mn)||1))}).join(" ");
+ $("healthChart").innerHTML='<p class="muted">ওজনের গ্রাফ (কেজি)</p><svg viewBox="0 0 280 100" width="100%" height="110"><polyline fill="none" stroke="#0b7a6e" stroke-width="3" points="'+pts+'"/></svg>'}
+ else $("healthChart").innerHTML=""}
+function addHealth(){var x={date:$("hDate").value||new Date().toISOString().slice(0,10),bp:$("hBp").value,sugar:$("hSugar").value,weight:$("hWeight").value};
+ var a=ls("health",[]);a.push(x);save("health",a);renderHealth();toast("রেকর্ড যোগ হয়েছে")}
+function renderReminders(){var a=ls("reminders",[]);
+ $("reminderList").innerHTML=a.length?a.map(function(x,i){return '<div class="list-item">💊 '+esc(x.name)+' — '+esc(x.time)+' <button class="ghost" onclick="delRem('+i+')">মুছুন</button></div>'}).join(""):'<p class="muted">কোনো রিমাইন্ডার নেই।</p>'}
+function delRem(i){var a=ls("reminders",[]);a.splice(i,1);save("reminders",a);renderReminders()}
+function addReminder(){if(!$("mName").value||!$("mTime").value){toast("ওষুধের নাম ও সময় দিন");return}
+ if(window.Notification&&Notification.permission==="default")Notification.requestPermission();
+ var a=ls("reminders",[]);a.push({name:$("mName").value,time:$("mTime").value});save("reminders",a);renderReminders();toast("রিমাইন্ডার যোগ হয়েছে")}
+setInterval(function(){var now=new Date(),t=("0"+now.getHours()).slice(-2)+":"+("0"+now.getMinutes()).slice(-2);
+ ls("reminders",[]).forEach(function(x){if(x.time===t&&now.getSeconds()<5){toast("💊 ওষুধ খাওয়ার সময়: "+x.name);
+ if(window.Notification&&Notification.permission==="granted")new Notification("ওষুধ রিমাইন্ডার",{body:x.name})}})},5000);
+function calcBmi(){var w=parseFloat($("bmiW").value),h=parseFloat($("bmiH").value)/100;
+ if(!w||!h){toast("ওজন ও উচ্চতা দিন");return}
+ var bmi=w/(h*h),cat=bmi<18.5?"কম ওজন":bmi<25?"স্বাভাবিক":bmi<30?"বেশি ওজন":"স্থূলতা";
+ $("bmiResult").innerHTML="<strong>BMI: "+bmi.toFixed(1)+"</strong> — "+cat+'<br><span class="muted">এটি সাধারণ ধারণা মাত্র, ডাক্তারের পরামর্শের বিকল্প নয়।</span>'}
+function calcFee(){var f=parseFloat($("feeCalc").value)||0;
+ $("feeResult").textContent=f?"ডাক্তার পাবেন ৳"+Math.round(f*0.85)+" (৮৫%), প্ল্যাটফর্ম ৳"+Math.round(f*0.15)+" (১৫%)":""}
+var ref=ls("refCode","");if(!ref){ref="DOC-"+Math.random().toString(36).slice(2,8).toUpperCase();save("refCode",ref)}
+$("refCode").textContent=ref;
+function copyRef(){if(navigator.clipboard)navigator.clipboard.writeText(ref);toast("কোড কপি হয়েছে: "+ref)}
+function shareRef(){var txt="অনলাইন ডাক্তার বাংলাদেশে আমার রেফারেল কোড "+ref+" ব্যবহার করুন — দুজনেই ১টা ফ্রি পরামর্শ পাব!";
+ if(navigator.share)navigator.share({text:txt,url:location.href});else copyRef()}
+function renderPosts(){var a=ls("posts",[]);
+ $("postList").innerHTML=a.length?a.map(function(x,i){return '<div class="list-item">'+esc(x.text)+'<br><button class="ghost" onclick="likePost('+i+')">❤️ '+x.likes+'</button> <span class="muted">'+esc(x.date)+'</span></div>'}).join(""):'<p class="muted">এখনো কোনো পোস্ট নেই।</p>'}
+function likePost(i){var a=ls("posts",[]);a[i].likes++;save("posts",a);renderPosts()}
+function addPost(){var t=$("postText").value.trim();if(!t)return;
+ if(/01[3-9]\d{8}/.test(t)){toast("পোস্টে মোবাইল নম্বর দেওয়া যাবে না");return}
+ var a=ls("posts",[]);a.unshift({text:t,likes:0,date:new Date().toLocaleDateString("bn-BD")});save("posts",a);$("postText").value="";renderPosts()}
+var rating=0;
+for(var i=1;i<=5;i++){(function(n){var s=document.createElement("span");s.textContent="★";s.onclick=function(){rating=n;
+ document.querySelectorAll("#stars span").forEach(function(x,j){x.className=j<n?"on":""})};$("stars").appendChild(s)})(i)}
+function renderReviews(){var a=ls("reviews",[]);
+ $("reviewList").innerHTML=a.length?a.map(function(x){return '<div class="list-item">'+"★".repeat(x.rating)+"☆".repeat(5-x.rating)+' <strong>'+esc(x.doctor)+'</strong><br>'+esc(x.text)+'</div>'}).join(""):'<p class="muted">এখনো কোনো রিভিউ নেই।</p>'}
+function addReview(){if(!$("rDoctor").value.trim()||!rating){toast("ডাক্তারের নাম ও রেটিং দিন");return}
+ var a=ls("reviews",[]);a.unshift({doctor:$("rDoctor").value.trim(),rating:rating,text:$("rText").value.trim()});save("reviews",a);renderReviews();toast("রিভিউ যোগ হয়েছে")}
+function renderComplaints(){var a=ls("complaints",[]);
+ $("complaintList").innerHTML=a.length?a.map(function(x){return '<div class="list-item">📩 '+esc(x.type)+' — '+esc(x.text)+' <span class="badge">'+esc(x.status)+'</span></div>'}).join(""):""}
+function addComplaint(){var t=$("cText").value.trim();if(!t){toast("অভিযোগ লিখুন");return}
+ var a=ls("complaints",[]);a.unshift({type:$("cType").value,text:t,status:"অপেক্ষমাণ"});save("complaints",a);$("cText").value="";renderComplaints();toast("অভিযোগ পাঠানো হয়েছে")}
+
+/* ===== ৪০টি স্বাস্থ্য সেবা ===== */
+var SVC={"lab": {"title": "ল্যাব টেস্ট বুকিং", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Type", "টেস্ট বেছে নিন", true], ["Home", "বাসা থেকে নমুনা?", false], ["Date", "তারিখ", false], ["Time", "সময়", false], ["Address", "ঠিকানা", false]]}, "med": {"title": "ওষুধ ডেলিভারি", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Address", "ঠিকানা", false], ["Meds", "ওষুধের তালিকা", true], ["Rx", "প্রেসক্রিপশনের ছবি/PDF", false], ["When", "ডেলিভারির সময়", false]]}, "nurse": {"title": "নার্স/কেয়ারগিভার বাসায়", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Type", "সেবা", true], ["Date", "তারিখ", false], ["Time", "সময়", false], ["Duration", "কতক্ষণ", false], ["Gender", "পছন্দ", false], ["Address", "ঠিকানা", false], ["Detail", "বিস্তারিত", false]]}, "amb": {"title": "অ্যাম্বুলেন্স বুকিং", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["From", "কোথা থেকে নেবেন", true], ["To", "কোথায় যাবেন (হাসপাতাল)", true], ["Date", "তারিখ", false], ["Time", "সময়", false], ["Type", "অ্যাম্বুলেন্সের ধরন", true], ["Detail", "বিস্তারিত", false]]}, "mind": {"title": "মানসিক স্বাস্থ্য পরামর্শ", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Type", "বিষয়", true], ["Date", "তারিখ", false], ["Time", "সময়", false], ["Detail", "বিস্তারিত", false]]}, "momchild": {"title": "মা ও শিশু যত্ন", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Type", "সেবা", true], ["Age", "মা/শিশুর বয়স", false], ["Date", "তারিখ", false], ["Time", "সময়", false], ["Detail", "বিস্তারিত", false]]}, "chronic": {"title": "ডায়াবেটিস/প্রেশার প্যাকেজ", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Type", "প্যাকেজ", true], ["Type", "সমস্যা", true], ["Reading", "সর্বশেষ সুগার/BP", false], ["Date", "তারিখ", false], ["Detail", "বিস্তারিত", false]]}, "second": {"title": "Second Opinion (দ্বিতীয় মতামত)", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Spec", "কোন বিভাগের বিশেষজ্ঞ", true], ["Report", "রিপোর্ট/প্রেসক্রিপশন আপলোড", false], ["Question", "আপনার প্রশ্ন", true]]}, "hospital": {"title": "হাসপাতাল/ক্লিনিক ডিরেক্টরি", "fields": [["Name", "প্রতিষ্ঠানের নাম", true], ["Type", "ধরন", true], ["District", "জেলা", true], ["Address", "ঠিকানা", false], ["Phone", "মোবাইল", true], ["Services", "সেবাসমূহ", false]]}, "insurance": {"title": "স্বাস্থ্য বীমা তথ্য", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Age", "বয়স", false], ["Members", "পরিবারের সদস্য সংখ্যা", false], ["Budget", "মাসিক বাজেট (টাকা)", false], ["Type", "কী ধরনের কভারেজ চান", true]]}, "eyedental": {"title": "চোখ/দাঁত বুকিং", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Type", "বিভাগ", true], ["Problem", "সমস্যা", true], ["Date", "তারিখ", false], ["Time", "সময়", false], ["Detail", "বিস্তারিত", false]]}, "physio": {"title": "ফিজিওথেরাপি বাসায়", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Type", "সমস্যা", true], ["Date", "তারিখ", false], ["Time", "সময়", false], ["Sessions", "সেশন সংখ্যা", false], ["Address", "ঠিকানা", false], ["Detail", "বিস্তারিত", false]]}, "vaccine": {"title": "টিকা রিমাইন্ডার", "fields": [["Child", "শিশুর নাম", true], ["Dob", "জন্মতারিখ", true], ["Phone", "মোবাইল", true]]}, "donor": {"title": "রক্তদাতা খোঁজা", "fields": [["Name", "নাম", true], ["Type", "রক্তের গ্রুপ", true], ["District", "জেলা", true], ["Phone", "মোবাইল", true], ["Consent", "নম্বর প্রকাশে সম্মতি", false], ["Last", "শেষ রক্তদানের তারিখ", false]]}, "diet": {"title": "ওজন/ডায়েট", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Weight", "ওজন (কেজি)", false], ["Height", "উচ্চতা (সেমি)", false], ["Age", "বয়স", false], ["Type", "লক্ষ্য", true], ["Date", "তারিখ", false], ["Detail", "বিস্তারিত", false]]}, "sleep": {"title": "ঘুম পরামর্শ", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Type", "সমস্যা", true], ["Date", "তারিখ", false], ["Time", "সময়", false], ["Detail", "বিস্তারিত", false]]}, "skin": {"title": "চর্ম/চুল", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Type", "সমস্যা", true], ["Photo", "আক্রান্ত জায়গার ছবি", false], ["Date", "তারিখ", false], ["Time", "সময়", false], ["Detail", "বিস্তারিত", false]]}, "elderly": {"title": "বয়স্ক যত্ন প্যাকেজ", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Patient", "রোগীর বয়স", false], ["Type", "প্যাকেজ", true], ["Address", "ঠিকানা", false], ["Detail", "বিস্তারিত", false]]}, "dengue": {"title": "ডেঙ্গু/করোনা সতর্কতা", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Type", "বিষয়", true], ["Detail", "বিস্তারিত", false]]}, "livedisc": {"title": "ডাক্তারের লাইভ স্বাস্থ্য আলোচনা", "fields": [["Topic", "আলোচনার বিষয়", true], ["Doctor", "ডাক্তারের নাম", false], ["Date", "তারিখ", false], ["Time", "সময়", false], ["Name", "নাম", true], ["Question", "আপনার প্রশ্ন", false]]}, "pregnancy": {"title": "গর্ভবতী চেকআপ ট্র্যাকার", "fields": [["Name", "নাম", true], ["Lmp", "শেষ মাসিকের প্রথম তারিখ (LMP)", true], ["Date", "তারিখ", false], ["Note", "চেকআপ নোট", false]]}, "childgrowth": {"title": "শিশুর বৃদ্ধি চার্ট", "fields": [["Child", "শিশুর নাম", true], ["Age", "বয়স (মাস)", true], ["Weight", "ওজন (কেজি)", true], ["Height", "উচ্চতা (সেমি)", false], ["Date", "তারিখ", false]]}, "period": {"title": "পিরিয়ড ট্র্যাকার", "fields": [["Last", "শেষ পিরিয়ড শুরুর তারিখ", true], ["Cycle", "চক্রের দৈর্ঘ্য (দিন)", false], ["Duration", "পিরিয়ডের স্থায়িত্ব (দিন)", false]]}, "smoking": {"title": "ধূমপান ছাড়া", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Quit", "ছাড়ার তারিখ", true], ["PerDay", "দিনে কয়টি সিগারেট", false], ["Price", "প্রতি সিগারেটের দাম (টাকা)", false], ["Detail", "বিস্তারিত", false]]}, "exercise": {"title": "ব্যায়াম/যোগ ক্লাস", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Type", "ক্লাস", true], ["Date", "তারিখ", false], ["Time", "সময়", false], ["Detail", "বিস্তারিত", false]]}, "firstaid": {"title": "প্রাথমিক চিকিৎসা গাইড", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Type", "বিষয়", true], ["Detail", "বিস্তারিত", false]]}, "medinfo": {"title": "ওষুধের সাধারণ তথ্য", "fields": [["Query", "ওষুধের নাম লিখুন", true]]}, "icu": {"title": "হাসপাতাল সিট/ICU তথ্য", "fields": [["Name", "হাসপাতালের নাম", true], ["District", "জেলা", true], ["Seats", "খালি সাধারণ সিট", false], ["Icu", "খালি ICU সিট", false], ["Phone", "মোবাইল", true], ["By", "আপডেটদাতার নাম/পদ", false]]}, "expat": {"title": "প্রবাসী রোগী", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Country", "কোন দেশ থেকে", true], ["Tz", "টাইমজোন", false], ["Date", "তারিখ", false], ["Time", "সময়", false], ["Detail", "বিস্তারিত", false]]}, "womendoc": {"title": "মহিলা ডাক্তার ব্যাচ", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Type", "বিষয়", true], ["Date", "তারিখ", false], ["Time", "সময়", false], ["Detail", "বিস্তারিত", false]]}, "supportgroup": {"title": "ক্যান্সার/কিডনি সাপোর্ট গ্রুপ", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Type", "গ্রুপ", true], ["Detail", "বিস্তারিত", false]]}, "disability": {"title": "প্রতিবন্ধী সেবা তথ্য", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Type", "কী জানতে চান", true], ["Detail", "বিস্তারিত", false]]}, "speech": {"title": "শ্রবণ/কথা থেরাপি", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Type", "সেবা", true], ["Date", "তারিখ", false], ["Time", "সময়", false], ["Detail", "বিস্তারিত", false]]}, "nutritionist": {"title": "পুষ্টিবিদ", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Type", "লক্ষ্য", true], ["Date", "তারিখ", false], ["Time", "সময়", false], ["Detail", "বিস্তারিত", false]]}, "homeo": {"title": "হোমিওপ্যাথি/আয়ুর্বেদ বিভাগ", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Type", "বিভাগ", true], ["Problem", "সমস্যা", true], ["Date", "তারিখ", false], ["Time", "সময়", false], ["Detail", "বিস্তারিত", false]]}, "vet": {"title": "পশু চিকিৎসক", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Type", "প্রাণী", true], ["Problem", "সমস্যা", true], ["Date", "তারিখ", false], ["Time", "সময়", false], ["Address", "ঠিকানা", false]]}, "camp": {"title": "স্বাস্থ্য ক্যাম্প ঘোষণা", "fields": [["Title", "ক্যাম্পের নাম/বিষয়", true], ["Place", "স্থান", true], ["Date", "তারিখ", false], ["Time", "সময়", false], ["Phone", "মোবাইল", true], ["Detail", "বিস্তারিত", false]]}, "familyguide": {"title": "রোগীর পরিবার গাইড", "fields": [["Name", "নাম", true], ["Phone", "মোবাইল", true], ["Type", "বিষয়", true], ["Detail", "বিস্তারিত", false]]}, "reportvault": {"title": "মেডিকেল রিপোর্ট সংরক্ষণ", "fields": [["Title", "রিপোর্টের নাম", true], ["Date", "তারিখ", false], ["File", "রিপোর্ট ফাইল (ছবি/PDF)", true], ["Detail", "বিস্তারিত", false]]}, "docincome": {"title": "ডাক্তার আয় রিপোর্ট ও র‍্যাংকিং", "fields": []}};
+var pendingSvcFiles={};
+function previewSvcFile(key,input){var f=input.files&&input.files[0],box=$("prev-"+key);
+ if(!f){delete pendingSvcFiles[key];if(box)box.innerHTML="";return}
+ if(f.size>2*1024*1024){toast("ফাইল ২ MB-এর বেশি — ছোট ফাইল দিন");input.value="";return}
+ var isPdf=f.type==="application/pdf"||/\.pdf$/i.test(f.name),isImg=/^image\//.test(f.type);
+ if(!isPdf&&!isImg){toast("শুধু ছবি বা PDF দেওয়া যাবে");input.value="";return}
+ var r=new FileReader();r.onload=function(){pendingSvcFiles[key]={name:f.name,type:f.type,data:r.result};
+  if(box)box.innerHTML=(isPdf?'<iframe src="'+r.result+'"></iframe>':'<img src="'+r.result+'" alt="প্রিভিউ">')+'<p class="muted">✔ '+esc(f.name)+'</p>'};
+ r.readAsDataURL(f)}
+function svcData(key){return ls("svc_"+key,[])}
+function svcSubmit(key){var cfg=SVC[key],item={status:"অপেক্ষমাণ",at:new Date().toISOString()},missing=false;
+ cfg.fields.forEach(function(f){var el=$(key+f[0]);var v=el?(el.type==="file"?"":el.value.trim()):"";item[f[0]]=v;
+  if(f[2]&&!v&&!(el&&el.type==="file"&&pendingSvcFiles[key]))missing=true});
+ if(missing){toast("তারকা (*) দেওয়া ঘরগুলো আবশ্যক");return}
+ if(pendingSvcFiles[key]){item.file=pendingSvcFiles[key];delete pendingSvcFiles[key];
+  var pv=$("prev-"+key);if(pv)pv.innerHTML=""}
+ var a=svcData(key);a.unshift(item);
+ try{save("svc_"+key,a)}catch(e){toast("ফাইল বড় হওয়ায় এই ডিভাইসে সংরক্ষণ হয়নি — ছোট ফাইল দিন");return}
+ renderSvc(key);svcExtra(key,item);toast(cfg.title+" — জমা হয়েছে (অপেক্ষমাণ)")}
+function svcSummary(key,x){return SVC[key].fields.filter(function(f){return x[f[0]]}).map(function(f){
+ var v=x[f[0]];if(key==="donor"&&f[0]==="Phone"&&x.Consent&&x.Consent.indexOf("না")===0)v="গোপন (অ্যাডমিনের মাধ্যমে)";
+ return "<strong>"+esc(f[1].replace(" *",""))+":</strong> "+esc(v)}).join("<br>")}
+function fileHtml(file,label){if(!file)return "";
+ var isPdf=file.type==="application/pdf"||/\.pdf$/i.test(file.name||"");
+ return '<p><strong>'+label+':</strong> '+esc(file.name||"")+' <a href="'+file.data+'" download="'+esc(file.name||"file")+'">ডাউনলোড</a></p><div class="docpreview">'+(isPdf?'<iframe src="'+file.data+'"></iframe>':'<img src="'+file.data+'" alt="">')+'</div>'}
+function renderSvc(key){var el=$("svcList-"+key);if(!el)return;var a=svcData(key);
+ if(key==="hospital"){renderHospitals()}
+ if(!a.length){el.innerHTML='<p class="muted">এখনো কোনো তথ্য/বুকিং নেই।</p>';return}
+ el.innerHTML=a.map(function(x,i){
+  var extra="";
+  if(key==="lab"){extra=fileHtml(x.report,"🧾 রিপোর্ট")+'<label>রিপোর্ট আপলোড (ল্যাব/অ্যাডমিন)</label><input type="file" accept="image/*,.pdf" onchange="attachLabReport('+i+',this)>'}
+  if(key==="livedisc"){extra='<p>🎥 Jitsi রুম: <strong>'+esc(x.room||"")+'</strong> <button class="ghost" onclick="joinSvcRoom(\''+esc(x.room||"")+'\')">যোগ দিন</button></p><div id="liveBox-'+i+'"></div>'}
+  if(key==="hospital"&&x.status!=="যাচাই সম্পন্ন"){extra='<p><button onclick="svcStatus(\'hospital\','+i+',\'যাচাই সম্পন্ন\')">✅ অ্যাডমিন: যাচাই করে প্রকাশ করুন</button></p>'}
+  return '<div class="list-item">'+svcSummary(key,x)+fileHtml(x.file,"📎 ফাইল")+extra
+  +'<br><span class="badge '+(x.status==="নিশ্চিত"||x.status==="যাচাই সম্পন্ন"?"ok":x.status==="বাতিল"?"bad":"")+'">'+esc(x.status)+'</span> '
+  +'<span class="muted">'+new Date(x.at).toLocaleString("bn-BD")+'</span> '
+  +(x.status==="অপেক্ষমাণ"?'<button class="ghost" onclick="svcStatus(\''+key+'\','+i+',\'নিশ্চিত\')">নিশ্চিত করুন</button> <button class="ghost" onclick="svcStatus(\''+key+'\','+i+',\'বাতিল\')">বাতিল</button> ':"")
+  +'<button class="ghost" onclick="svcDelete(\''+key+'\','+i+')">মুছুন</button></div>'}).join("")}
+function svcStatus(key,i,st){var a=svcData(key);a[i].status=st;save("svc_"+key,a);renderSvc(key);toast("অবস্থা: "+st)}
+function svcDelete(key,i){var a=svcData(key);a.splice(i,1);save("svc_"+key,a);renderSvc(key)}
+function attachLabReport(i,input){var f=input.files&&input.files[0];if(!f)return;
+ if(f.size>2*1024*1024){toast("রিপোর্ট ২ MB-এর বেশি");return}
+ var r=new FileReader();r.onload=function(){var a=svcData("lab");a[i].report={name:f.name,type:f.type,data:r.result};
+  a[i].status="রিপোর্ট তৈরি";try{save("svc_lab",a)}catch(e){toast("সংরক্ষণ হয়নি — ছোট ফাইল দিন");return}
+  renderSvc("lab");toast("রিপোর্ট আপলোড হয়েছে")};r.readAsDataURL(f)}
+function joinSvcRoom(room){var box=event.target.parentNode.nextElementSibling;
+ box.innerHTML='<iframe allow="camera; microphone; fullscreen; display-capture" src="https://meet.jit.si/'+room.replace(/[^a-zA-Z0-9-]/g,"")+'"></iframe>'}
+function fmtDate(d){return d.toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"})}
+function addDays(base,days){var d=new Date(base);d.setDate(d.getDate()+days);return d}
+function svcExtra(key,x){
+ if(key==="livedisc"&&!x.room){var a=svcData(key);a[0].room="health-talk-"+Math.random().toString(36).slice(2,8);save("svc_"+key,a);renderSvc(key)}
+ if(key==="vaccine")renderVaccine(x);
+ if(key==="pregnancy")renderPregnancy(x);
+ if(key==="period")renderPeriod(x);
+ if(key==="smoking")renderSmoking(x);
+ if(key==="childgrowth")renderGrowth();
+ if(key==="donor")renderDonors();
+ if(key==="medinfo")searchMedInfo(x.Query);
+}
+function renderVaccine(x){x=x||svcData("vaccine")[0];var el=$("vaccineResult");if(!el||!x||!x.Dob)return;
+ var dob=new Date(x.Dob),plan=[["BCG (যক্ষ্মা)",0],["পেন্টাভ্যালেন্ট ১ম + OPV + PCV",42],["পেন্টাভ্যালেন্ট ২য় + OPV + PCV",70],["পেন্টাভ্যালেন্ট ৩য় + OPV + IPV",98],["MR ১ম (হাম-রুবেলা)",270],["MR ২য়",450]];
+ el.innerHTML='<div class="card"><strong>'+esc(x.Child)+'</strong>-এর টিকার আনুমানিক তারিখ:<ul>'
+ +plan.map(function(p){return "<li>"+p[0]+" — "+fmtDate(addDays(dob,p[1]))+"</li>"}).join("")
+ +'</ul><p class="muted">সরকারি EPI কেন্দ্রে তারিখ নিশ্চিত করে নিন; টিকা কার্ড সঙ্গে রাখুন।</p></div>'}
+function renderPregnancy(x){x=x||svcData("pregnancy")[0];var el=$("pregResult");if(!el||!x||!x.Lmp)return;
+ var lmp=new Date(x.Lmp),now=new Date(),days=Math.floor((now-lmp)/86400000),weeks=Math.floor(days/7);
+ el.innerHTML='<div class="card">আনুমানিক <strong>'+weeks+' সপ্তাহ '+(days%7)+' দিন</strong> চলছে।<br>সম্ভাব্য প্রসবের তারিখ (EDD): <strong>'+fmtDate(addDays(lmp,280))+'</strong><p class="muted">নিয়মিত ANC চেকআপ করুন; রক্তপাত/তীব্র ব্যথা/পানি ভাঙলে সঙ্গে সঙ্গে হাসপাতালে যান।</p></div>'}
+function renderPeriod(x){x=x||svcData("period")[0];var el=$("periodResult");if(!el||!x||!x.Last)return;
+ var cycle=parseInt(x.Cycle)||28,last=new Date(x.Last),next=addDays(last,cycle);
+ while(next<new Date())next=addDays(next,cycle);
+ el.innerHTML='<div class="card">পরের পিরিয়ডের আনুমানিক তারিখ: <strong>'+fmtDate(next)+'</strong><br>আনুমানিক ওভুলেশন: '+fmtDate(addDays(next,-14))+'<p class="muted">হিসাব আনুমানিক, গর্ভনিরোধের নির্ভরযোগ্য পদ্ধতি নয়। তথ্য শুধু এই ডিভাইসে আছে।</p></div>'}
+function renderSmoking(x){x=x||svcData("smoking")[0];var el=$("smokeResult");if(!el||!x||!x.Quit)return;
+ var days=Math.max(0,Math.floor((new Date()-new Date(x.Quit))/86400000));
+ var saved=days*(parseInt(x.PerDay)||0)*(parseFloat(x.Price)||0);
+ el.innerHTML='<div class="card">🎉 ধূমপান ছাড়া <strong>'+days+' দিন</strong>! আনুমানিক সাশ্রয়: <strong>৳'+saved+'</strong><p class="muted">কঠিন লাগলে পরামর্শ নিন — ছাড়া সম্ভব।</p></div>'}
+function renderGrowth(){var el=$("growthChart");if(!el)return;var a=svcData("childgrowth").slice().reverse()
+ .filter(function(x){return parseFloat(x.Weight)});
+ if(a.length<2){el.innerHTML=a.length?'<p class="muted">গ্রাফের জন্য অন্তত ২টি রেকর্ড লাগবে।</p>':"";return}
+ var w=a.map(function(x){return parseFloat(x.Weight)}),mx=Math.max.apply(null,w),mn=Math.min.apply(null,w);
+ var pts=w.map(function(v,i){return (i*280/(w.length-1))+","+(90-(v-mn)*70/((mx-mn)||1))}).join(" ");
+ el.innerHTML='<p class="muted">ওজনের গ্রাফ (কেজি)</p><svg viewBox="0 0 280 100" width="100%" height="110"><polyline fill="none" stroke="#0b7a6e" stroke-width="3" points="'+pts+'"/></svg>'}
+var MEDINFO=[["Paracetamol (Napa/Ace)","জ্বর ও হালকা ব্যথায় ব্যবহৃত হয়।","লিভারের রোগ থাকলে সতর্ক; অতিরিক্ত ডোজ লিভারের ক্ষতি করে।"],
+["ORS (ওরস্যালাইন)","ডায়রিয়া/বমিতে পানিশূন্যতা রোধে।","সঠিক পরিমাণ পানিতে গুলতে হয়; অবস্থা খারাপ হলে হাসপাতালে যান।"],
+["Omeprazole (Seclo/Losectil)","অ্যাসিডিটি/গ্যাস্ট্রিকের ওষুধ।","দীর্ঘদিন ডাক্তারের পরামর্শ ছাড়া নয়।"],
+["Metformin","টাইপ-২ ডায়াবেটিসের ওষুধ।","কিডনির সমস্যায় সতর্ক; ডাক্তারের পরামর্শ আবশ্যক।"],
+["Amlodipine","উচ্চ রক্তচাপের ওষুধ।","হঠাৎ বন্ধ করবেন না; পা ফুলতে পারে।"],
+["Cetirizine","অ্যালার্জি/সর্দিতে ব্যবহৃত অ্যান্টিহিস্টামিন।","ঘুম ঘুম ভাব হতে পারে।"]];
+function searchMedInfo(q){q=(q||($("medQuery")?$("medQuery").value:"")||"").trim().toLowerCase();var el=$("medInfoResult");if(!el)return;
+ var hits=MEDINFO.filter(function(m){return !q||m[0].toLowerCase().indexOf(q)>-1});
+ el.innerHTML=hits.length?hits.map(function(m){return '<div class="list-item"><strong>'+esc(m[0])+'</strong><br>'+esc(m[1])+'<br><span class="muted">⚠️ '+esc(m[2])+' ডোজের জন্য ডাক্তারের পরামর্শ নিন।</span></div>'}).join("")
+ :'<p class="muted">এই ওষুধের তথ্য এখানে নেই — ডাক্তার/ফার্মাসিস্টকে জিজ্ঞেস করুন।</p>'}
+function renderDonors(){var el=$("donorResults");if(!el)return;
+ var g=$("donorGroup")?$("donorGroup").value:"",d=$("donorDistrictQ")?$("donorDistrictQ").value.trim():"";
+ var a=svcData("donor").filter(function(x){return(!g||x.Type===g)&&(!d||(x.District||"").indexOf(d)>-1)});
+ el.innerHTML=a.length?a.map(function(x){var show=x.Consent&&x.Consent.indexOf("হ্যাঁ")===0;
+  return '<div class="list-item">🩸 <strong>'+esc(x.Name)+'</strong> — '+esc(x.Type)+', '+esc(x.District)
+  +'<br>'+(show?"📞 "+esc(x.Phone):"📞 নম্বর গোপন — অ্যাডমিনের মাধ্যমে যোগাযোগ করুন (01890841967)")
+  +(x.Last?'<br><span class="muted">শেষ রক্তদান: '+esc(x.Last)+'</span>':"")+'</div>'}).join("")
+ :'<p class="muted">এই গ্রুপ/জেলায় এখনো কোনো দাতা নিবন্ধিত নেই।</p>'}
+function renderHospitals(){var el=$("hospitalDirectory");if(!el)return;
+ var q=$("hospQuery")?$("hospQuery").value.trim():"";
+ var a=svcData("hospital").filter(function(x){return x.status==="যাচাই সম্পন্ন"})
+  .filter(function(x){return !q||(x.Name+" "+x.District).indexOf(q)>-1});
+ el.innerHTML=a.length?a.map(function(x){return '<div class="card" style="margin:10px 0"><h3>'+esc(x.Name)+' <span class="badge ok">✅ যাচাই সম্পন্ন</span></h3><p>'+esc(x.Type)+' • '+esc(x.District)+'<br><span class="muted">'+esc(x.Address||"")+'<br>📞 '+esc(x.Phone||"")+'<br>'+esc(x.Services||"")+'</span></p></div>'}).join("")
+ :'<div class="card empty">এখনো কোনো যাচাইকৃত হাসপাতাল/ক্লিনিক তালিকায় নেই।<br>প্রতিষ্ঠান হলে নিচের ফর্মে তথ্য জমা দিন — যাচাইয়ের পর প্রকাশ হবে।</div>'}
+function convertTz(){var tz=$("expatTz")?$("expatTz").value:"Asia/Dhaka",el=$("tzResult");if(!el)return;
+ try{el.innerHTML='<div class="card">ঢাকায় এখন: <strong>'+new Date().toLocaleString("bn-BD",{timeZone:"Asia/Dhaka"})+'</strong><br>'+esc(tz)+'-তে এখন: <strong>'+new Date().toLocaleString("bn-BD",{timeZone:tz})+'</strong></div>'}
+ catch(e){el.textContent="টাইমজোন বোঝা যায়নি"}}
+function renderDocIncome(){var el=$("docIncomeBox");if(!el)return;
+ var docs=verifiedDoctors(),appts=ls("appointments",[]),revs=ls("reviews",[]);
+ if(!docs.length){el.innerHTML='<div class="card empty">এখনো কোনো যাচাইকৃত ডাক্তার নেই — আয়/র‍্যাংকিং দেখানোর মতো আসল তথ্য নেই।</div>';return}
+ var rows=docs.map(function(d){var mine=appts.filter(function(a){return a.doctor===d.name});
+  var income=mine.length*(parseFloat(d.fee)||0)*0.85;
+  var r=revs.filter(function(x){return x.doctor===d.name});
+  var avg=r.length?(r.reduce(function(s,x){return s+x.rating},0)/r.length):0;
+  return {d:d,count:mine.length,income:income,avg:avg,rc:r.length}})
+  .sort(function(a,b){return b.avg-a.avg||b.count-a.count});
+ el.innerHTML=rows.map(function(x,i){return '<div class="list-item">'+(i===0?"🏆 ":"")+'<strong>'+esc(x.d.name)+'</strong> — '+esc(x.d.spec)
+  +' <span class="badge ok">✅ যাচাই সম্পন্ন</span><br><span class="muted">অ্যাপয়েন্টমেন্ট: '+x.count
+  +' • আনুমানিক আয় (৮৫%): ৳'+Math.round(x.income)
+  +' • রেটিং: '+(x.rc?x.avg.toFixed(1)+" ★ ("+x.rc+" রিভিউ)":"রিভিউ নেই")+'</span></div>'}).join("")}
+["A+","A-","B+","B-","AB+","AB-","O+","O-"].forEach(function(g){var o=document.createElement("option");o.textContent=g;
+ if($("donorGroup"))$("donorGroup").appendChild(o)});
+Object.keys(SVC).forEach(renderSvc);
+renderDonors();renderHospitals();renderDocIncome();renderGrowth();
+renderVaccine();renderPregnancy();renderPeriod();renderSmoking();
+
+refreshDoctorUI();renderAppts();renderDocIncome();renderHealth();renderReminders();renderPosts();renderReviews();renderComplaints();
+var pat=ls("patient",null);if(pat)$("patientInfo").textContent="নিবন্ধিত: "+pat.name+" ("+pat.dist+")";
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+</script>
+</body>
+</html>
